@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Cta from '../components/Cta.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { services, process, faqs, waLink } from '../data/site';
+---
+<Base title="Services" description="Brand setup, brand management, social media management, performance ads, animations and AI content for small startups, small businesses and educators.">
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <Label text="Services" />
+      <h1>Six services. One team.</h1>
+      <p class="lead">Pick one, or let us run all of them for you. Every project starts with a free intro call and a clear quote.</p>
+      <nav class="jump" aria-label="Jump to a service">
+        {services.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section--tight section--white">
+    <div class="wrap">
+      {services.map((s, i) => (
+        <article class="service" id={s.id}>
+          <div>
+            <p class="label"><span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>{String(i + 1).padStart(2, '0')}</p>
+            <h2>{s.name}</h2>
+            <p class="muted">{s.pitch}</p>
+            <div class="meta">
+              <span class="tag">For: {s.suits}</span>
+              {s.note && <span class="tag">{s.note}</span>}
+            </div>
+            <a class="btn" href={waLink(`Hi Brandooodle! I'd like a quote for ${s.name}.`)} target="_blank" rel="noopener"><WaIcon />Get a quote</a>
+          </div>
+          <ul class="ticks">{s.includes.map((x) => <li>{x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Label text="How we work" />
+      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px">Four steps. No long briefs, no jargon.</h2>
+      <div class="steps">{process.map((p) => <div class="step"><strong>{p.name}</strong><span>{p.text}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap split">
+      <div><Label text="FAQ" /><h2 class="reveal">Questions, answered.</h2></div>
+      <div class="faq reveal">{faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+  <Cta />
+</Base>

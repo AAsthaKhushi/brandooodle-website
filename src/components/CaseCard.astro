@@ -1,0 +1,15 @@
+---
+import type { CaseStudy } from '../data/work';
+const { c } = Astro.props as { c: CaseStudy };
+---
+<a class="case-card reveal" href={`/work/${c.slug}/`} data-cats={c.category.join('|')}>
+  <div class="case-thumb" style={`background:${c.theme.bg}`}>
+    <img src={c.thumb.src} alt={c.thumb.alt} loading="lazy" />
+    {c.reel && <span class="play-badge">Reel</span>}
+  </div>
+  <div class="case-meta">
+    <span class="tag">{c.kindLabel}</span>
+    <h3>{c.name}</h3>
+    <p class="muted">{c.oneLine}</p>
+  </div>
+</a>

@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Label from '../../components/Label.astro';
+import Cta from '../../components/Cta.astro';
+import { caseStudies, type CaseStudy } from '../../data/work';
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+const i = caseStudies.indexOf(c);
+const next = caseStudies[(i + 1) % caseStudies.length];
+const ctaTitle = c.kind === 'own' ? 'Want a kit like ours for your brand?' : 'Want a brand like this for your business?';
+---
+<Base title={`${c.name} case study`} description={`${c.name}: ${c.oneLine} ${c.kindLabel}.`}>
+  <section class="cs-hero">
+    <div class="wrap">
+      <Label text={c.kindLabel} />
+      <h1>{c.name}</h1>
+      <p class="cs-tagline pink-text">"{c.tagline}"</p>
+      <p class="lead" style="margin-top:16px">{c.oneLine}</p>
+      <div class="cs-facts">
+        <div><small>Industry</small><span>{c.industry}</span></div>
+        <div><small>What we made</small><span>{c.scope.join(' · ')}</span></div>
+        <div><small>Studio</small><span>Brandooodle</span></div>
+        <div><small>Year</small><span>{c.year}</span></div>
+      </div>
+      <img class="cs-hero-img" src={c.hero.src} alt={c.hero.alt} />
+      {c.disclaimer && <p class="notice"><span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>{c.disclaimer}</p>}
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-top:56px">
+    <div class="wrap cs-intro">
+      <div class="card reveal"><h3>The brief</h3><p>{c.intro.brief}</p></div>
+      <div class="card reveal"><h3>The challenge</h3><p>{c.intro.challenge}</p></div>
+      <div class="card reveal"><h3>Our approach</h3><p>{c.intro.approach}</p></div>
+    </div>
+  </section>
+
+  {c.reel && (
+    <section class="section section--ink">
+      <div class="wrap reel-wrap">
+        <div>
+          <Label text="Watch" />
+          <h2 class="reveal">The whole brand in under a minute.</h2>
+          <p class="muted reveal" style="margin-top:16px">{c.reel.caption}. Sound is off until you turn it on.</p>
+        </div>
+        <video src={c.reel.src} poster={c.reel.poster} controls muted playsinline preload="none" width="720" height="900"></video>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap">
+    {c.sections.map((s) => (
+      <section class="cs-section">
+        <div class="split">
+          <div>
+            <Label text={s.label} />
+            <h2 class="reveal">{s.title}</h2>
+          </div>
+          <p class="lead muted reveal" style="max-width:52ch">{s.text}</p>
+        </div>
+        {s.swatches && (
+          <div class="swatches reveal">
+            {s.swatches.map((w) => <div class="swatch" style={`background:${w.hex};color:${w.ink}`}><strong>{w.name}</strong><span>{w.hex}</span></div>)}
+          </div>
+        )}
+        {s.images && (
+          <div class="cs-images">
+            {s.images.map((im) => <figure class={im.wide ? 'wide reveal' : 'reveal'}><img src={im.src} alt={im.alt} loading="lazy" /></figure>)}
+          </div>
+        )}
+      </section>
+    ))}
+    <a class="next-case" href={`/work/${next.slug}/`}><span><small class="muted">Next case study</small><br /><strong>{next.name}</strong></span><span class="btn btn--ghost">View</span></a>
+  </div>
+
+  <Cta title={ctaTitle} />
+</Base>

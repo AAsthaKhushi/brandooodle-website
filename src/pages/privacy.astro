@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import { contact } from '../data/site';
+---
+<Base title="Privacy policy" description="How Brandooodle handles the information you share with us.">
+  <section class="hero">
+    <div class="wrap prose">
+      <Label text="Privacy" />
+      <h1 style="font-size:clamp(36px,5vw,56px)">Privacy policy</h1>
+      <p class="lead" style="margin-top:20px">Short version: we only use what you send us to reply to you and do the work you ask for.</p>
+      <h2>What we collect</h2>
+      <p>This website has no sign-up and stores no forms. When you use the enquiry form, your message opens in WhatsApp or your own email app, and you choose whether to send it. We then have what you sent: usually your name, business name, phone number or email, and your message.</p>
+      <h2>How we use it</h2>
+      <ul>
+        <li>To reply to you, prepare a quote and do the work you agree to.</li>
+        <li>We never sell or rent your details, and never add you to a mailing list without asking.</li>
+      </ul>
+      <h2>Students and anyone under 18</h2>
+      <p>For educator projects, we need a parent's or guardian's consent before using the name, photo, voice or work of anyone under 18. We keep student information only for as long as the project needs it.</p>
+      <h2>Analytics</h2>
+      <p>We may use privacy-friendly, cookie-free analytics to count page visits. It does not identify you.</p>
+      <h2>Your choices</h2>
+      <p>To see, correct or delete anything we hold about you, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+      <p class="muted">Last updated: December 2026.</p>
+    </div>
+  </section>
+</Base>

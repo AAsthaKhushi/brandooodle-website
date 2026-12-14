@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Cta from '../components/Cta.astro';
+import WaIcon from '../components/WaIcon.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { caseStudies } from '../data/work';
+import { services, process, promises, faqs, waLink } from '../data/site';
+const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Animations', 'AI content'];
+---
+<Base title="Home" description="Brandooodle is a small creative studio for small startups, small businesses and educators. Brand setup, brand management, social media, ads, animations and AI content, from one team.">
+  <section class="hero">
+    <div class="wrap">
+      <Label text="A small studio for small brands" />
+      <h1>Brands, <span class="doodle-word">doodled<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 12 C 196 18, 204 58, 120 72 C 50 80, 2 66, 6 40 C 10 14, 70 4, 160 10"/></svg></span> to life.</h1>
+      <p class="lead">Built for small startups, small business owners and small educators. We set up your brand, keep it consistent, run your social media and ads, and make animations, so you get one team every month instead of five freelancers.</p>
+      <div class="btn-row">
+        <a class="btn" href={waLink()} target="_blank" rel="noopener"><WaIcon />Chat on WhatsApp</a>
+        <a class="btn btn--ghost" href="/work/">See our work</a>
+      </div>
+      <div class="audience">
+        <a href="/services/#brand-setup" class="reveal"><strong>Small startups</strong><span>A name, a look and a voice from day one, then socials and ads that keep up.</span></a>
+        <a href="/services/#social-media" class="reveal"><strong>Small business owners</strong><span>Shops, clinics, cafés and local services. Regular posts and local ads.</span></a>
+        <a href="/educators/" class="reveal"><strong>Small educators</strong><span>Tutors and coaching centres. Posts students save, and learning animations.</span></a>
+      </div>
+    </div>
+    <svg class="hero-rings" viewBox="0 0 420 140" aria-hidden="true"><circle cx="70" cy="70" r="52"/><circle cx="210" cy="70" r="52"/><circle cx="350" cy="70" r="52"/></svg>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee, ...marquee, ...marquee].map((m) => <span>{m}</span>)}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <Label text="What we do" />
+        <h2 class="reveal">Everything your brand needs, under one roof.</h2>
+        <p class="lead muted reveal" style="margin-top:20px">Pick one service, or let us run all of them for you.</p>
+        <div class="btn-row"><a class="btn btn--ghost" href="/services/">All services</a></div>
+      </div>
+      <ul class="rows reveal">
+        {services.map((s) => (
+          <li><a href={`/services/#${s.id}`}><div><strong>{s.name}</strong><span>{s.short}</span></div><i class="dot" aria-hidden="true"></i></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:48px">
+        <div>
+          <Label text="Our work" />
+          <h2 class="reveal">From first doodle to a brand that grows.</h2>
+        </div>
+        <p class="muted reveal">Complete brand kits with packaging, social media and reels. Tiffinwala Co. and Mitti &amp; Mane are Brandooodle Originals: brands we invented to show exactly how we work.</p>
+      </div>
+      <div class="cases">
+        {caseStudies.map((c) => <CaseCard c={c} />)}
+      </div>
+      <div class="btn-row"><a class="btn btn--ghost" href="/work/">See all work</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <Label text="How we work" />
+      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px">Four steps. No long briefs, no jargon.</h2>
+      <div class="steps">
+        {process.map((p) => <div class="step"><strong>{p.name}</strong><span>{p.text}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap split">
+      <div>
+        <Label text="Our promises" />
+        <h2 class="reveal">Growth you can actually trust.</h2>
+        <p class="lead muted reveal" style="margin-top:20px">Honest work, in plain words. Here's what we will never do.</p>
+      </div>
+      <ul class="rows reveal">
+        {promises.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <Label text="FAQ" />
+        <h2 class="reveal">Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Cta from '../components/Cta.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { animationSteps, waLink } from '../data/site';
+const offers = [
+  { name: 'Learning animations', text: 'Short, clear videos for Class 8 to 12, JEE and NEET: theory explained and questions solved step by step.' },
+  { name: 'Social media for educators', text: 'Instagram, YouTube and Shorts: posts students save and share, result-day and admission posts, and a monthly calendar.' },
+  { name: 'Brand setup for tutors', text: 'A logo, colours, profile pictures, banners and post templates, so your coaching centre looks established from day one.' },
+  { name: 'Ads for admissions', text: 'Meta and YouTube campaigns for admission season, aimed at parents and students in your area.' },
+];
+const care = [
+  { name: 'You approve all academic content', text: 'Every script and video is checked by you before it goes out.' },
+  { name: 'Student data, handled with care', text: "We need a parent's consent for anyone under 18, and we never use a student's name or photo without it." },
+  { name: 'No promised ranks or results', text: 'We help you teach and reach better. We never promise marks, ranks or admissions.' },
+];
+---
+<Base title="For educators" description="Learning animations for Class 8 to 12, JEE and NEET, plus social media, YouTube and branding for tutors and coaching centres. English, Hindi and Hinglish.">
+  <section class="hero">
+    <div class="wrap">
+      <Label text="For tutors and coaching centres" />
+      <h1>Teach once. Reach every student.</h1>
+      <p class="lead">Learning animations, YouTube and Instagram, and a brand that parents trust, for Class 8 to 12, JEE and NEET. In English, Hindi or Hinglish, in your own voice or an AI voice.</p>
+      <div class="btn-row">
+        <a class="btn" href={waLink("Hi Brandooodle! I'm an educator and I'd like to talk about learning animations.")} target="_blank" rel="noopener"><WaIcon />Book a free intro call</a>
+        <a class="btn btn--ghost" href="#how">How animations work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <Label text="What we make for educators" />
+      <div class="grid grid-2" style="margin-top:12px">
+        {offers.map((o, i) => <div class="card reveal"><span class={i === 0 ? 'num filled' : 'num'}>{i + 1}</span><h3>{o.name}</h3><p class="muted">{o.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="how">
+    <div class="wrap">
+      <Label text="How a learning animation is made" />
+      <h2 class="reveal" style="max-width:20ch;margin-bottom:48px">You share the chapter. We do the rest.</h2>
+      <div class="steps five">{animationSteps.map((s) => <div class="step"><strong>{s.name}</strong><span>{s.text}</span></div>)}</div>
+      <div class="placeholder reveal" style="aspect-ratio:16/9;margin-top:56px;border-color:#444;color:#BDBDBD;max-width:860px">Sample learning animation coming soon: a Class 10 physics explainer with a Hinglish voice-over.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div><Label text="Our promise to educators" /><h2 class="reveal">Careful with content. Careful with students.</h2></div>
+      <ul class="rows reveal">{care.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}</ul>
+    </div>
+  </section>
+  <Cta title="Let's make lessons students actually watch." />
+</Base>

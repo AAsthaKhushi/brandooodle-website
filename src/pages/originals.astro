@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Label from '../components/Label.astro';
+import Cta from '../components/Cta.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { caseStudies } from '../data/work';
+import { contact } from '../data/site';
+const originals = caseStudies.filter((c) => c.kind === 'concept');
+const steps = [
+  { name: 'The brief', text: "Who it's for and what makes it different" },
+  { name: 'Logo', text: 'Main logo, icon and the rules for using them' },
+  { name: 'Colour and type', text: 'A palette and fonts that fit the audience' },
+  { name: 'In use', text: 'Packaging, labels, signage, cards' },
+  { name: 'Social launch', text: 'A launch grid, stories and a reel' },
+];
+---
+<Base title="Brandooodle Originals" description="Brandooodle Originals: we invent a business, then build its whole brand from scratch. Concept brands, not clients.">
+  <section class="hero">
+    <div class="wrap">
+      <Label text="Brandooodle Originals" />
+      <h1>We invent a business, then build its whole brand.</h1>
+      <p class="lead">Every few weeks we pick a made-up product or service, like a tiffin service or a haircare range, and design its full brand from scratch. It shows how we think from first idea to final post. These brands are concepts, not clients.</p>
+    </div>
+  </section>
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap cases">
+      {originals.map((c) => <CaseCard c={c} />)}
+      <div class="placeholder reveal" style="aspect-ratio:auto;min-height:280px">Next Original in progress. Follow <a href={contact.instagram} target="_blank" rel="noopener">{contact.instagramHandle}</a> to see it first.</div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap">
+      <Label text="Every Original covers" />
+      <h2 class="reveal" style="max-width:20ch;margin-bottom:48px">The same five steps we take with clients.</h2>
+      <div class="steps five">{steps.map((s) => <div class="step"><strong>{s.name}</strong><span>{s.text}</span></div>)}</div>
+    </div>
+  </section>
+  <Cta title="Want a brand like these for your business?" />
+</Base>

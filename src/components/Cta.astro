@@ -1,0 +1,19 @@
+---
+import { waLink } from '../data/site';
+import WaIcon from './WaIcon.astro';
+const { title = "Let's make your brand impossible to scroll past.", text = 'Tell us about your brand. We reply on WhatsApp, usually the same day, and set up a free intro call.' } = Astro.props;
+---
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <p class="label" style="color:#BDBDBD"><span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>Start a project</p>
+      <h2>{title}</h2>
+      <p class="muted" style="color:#BDBDBD;margin-top:20px;max-width:46ch">{text}</p>
+      <div class="btn-row">
+        <a class="btn" href={waLink()} target="_blank" rel="noopener"><WaIcon />Chat on WhatsApp</a>
+        <a class="btn btn--ghost" href="/contact/">Send an enquiry</a>
+      </div>
+      <svg class="cta-rings" viewBox="0 0 300 300" aria-hidden="true"><circle cx="60" cy="230" r="40"/><circle cx="160" cy="230" r="40"/><circle cx="260" cy="230" r="40"/></svg>
+    </div>
+  </div>
+</section>
