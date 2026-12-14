@@ -13,7 +13,7 @@ const who = [
   <section class="hero">
     <div class="wrap">
       <Label text="About Brandooodle" />
-      <h1>We help small teams look big.</h1>
+      <h1>We help small teams <em>look big.</em></h1>
       <p class="lead">A clear brand, fresh content every week and ads that reach the right people, without hiring a whole marketing team. We started Brandooodle in 2026 to give small brands the kind of care big brands get.</p>
     </div>
   </section>
@@ -28,13 +28,13 @@ const who = [
   <section class="section">
     <div class="wrap">
       <Label text="How we work" />
-      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px">Discover, Design, Create, Grow.</h2>
+      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px"><em>Discover, Design, Create, Grow.</em></h2>
       <div class="steps">{process.map((p) => <div class="step"><strong>{p.name}</strong><span>{p.text}</span></div>)}</div>
     </div>
   </section>
   <section class="section section--ink">
     <div class="wrap split">
-      <div><Label text="Our promises" /><h2 class="reveal">Growth you can actually trust.</h2></div>
+      <div><Label text="Our promises" /><h2 class="reveal">Growth you can <em>actually</em> trust.</h2></div>
       <ul class="rows reveal">{promises.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}</ul>
     </div>
   </section>

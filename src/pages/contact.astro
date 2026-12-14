@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { contact, services, waLink } from '../data/site';
+import { contact, services, waLink, formEndpoint } from '../data/site';
 ---
 <Base title="Contact" description="Talk to Brandooodle on WhatsApp, by email or phone. Free intro call and a clear quote before we start.">
   <section class="hero">
     <div class="wrap split">
       <div>
         <Label text="Start a project" />
-        <h1 style="font-size:clamp(40px,6vw,64px)">Let's doodle your brand to life.</h1>
+        <h1 style="font-size:clamp(40px,6vw,64px)">Let's <em>doodle</em> your brand to life.</h1>
         <p class="lead" style="margin-top:20px">Tell us a little about your brand. We reply on WhatsApp or email, set up a free intro call, and send a clear quote.</p>
         <ul class="contact-list" style="margin-top:32px">
           <li><small>WhatsApp</small><a href={waLink()} target="_blank" rel="noopener">{contact.phone}</a></li>
@@ -21,8 +21,12 @@ import { contact, services, waLink } from '../data/site';
       <form class="form card" id="enquiry" novalidate>
         <h2 style="font-size:28px">Send an enquiry</h2>
         <div class="two">
-          <label>Your name<input name="name" required autocomplete="name" /></label>
+          <label>Your name *<input name="name" required autocomplete="name" /></label>
           <label>Business name<input name="business" autocomplete="organization" /></label>
+        </div>
+        <div class="two">
+          <label>Email *<input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" /></label>
+          <label>Phone or WhatsApp number *<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="\+?[0-9\s\-]{10,18}" /></label>
         </div>
         <label>What do you need?
           <select name="service">
@@ -31,33 +35,71 @@ import { contact, services, waLink } from '../data/site';
             <option>Not sure yet</option>
           </select>
         </label>
-        <label>Tell us about your brand<textarea name="message" rows="5" required></textarea></label>
+        <label>Tell us about your brand *<textarea name="message" rows="5" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <p class="note pink-text" id="form-error" role="alert" hidden></p>
         <div class="btn-row" style="margin-top:0">
-          <button class="btn" type="submit" data-via="whatsapp"><WaIcon />Send on WhatsApp</button>
-          <button class="btn btn--ghost" type="submit" data-via="email">Send by email</button>
+          <button class="btn" type="submit" id="send-btn">Send enquiry <span class="arr" aria-hidden="true">→</span></button>
+          <button class="btn btn--ghost" type="button" id="wa-btn"><WaIcon />Send on WhatsApp instead</button>
         </div>
-        <p class="note">Your message opens in WhatsApp or your email app, ready to send. We only use it to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
-        <p class="note pink-text" id="form-error" role="alert" hidden>Please add your name and a short message.</p>
+        <p class="note">Fields marked * are required. We only use your details to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
       </form>
+      <div class="card form-done" id="enquiry-done" hidden tabindex="-1">
+        <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 style="font-size:28px;margin-top:16px">Thank you! We've got your message.</h2>
+        <p class="muted" style="margin-top:12px">We'll reply by email or WhatsApp, usually within a working day. For anything urgent, <a href={waLink()} target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+      </div>
     </div>
   </section>
-  <script define:vars={{ phone: contact.whatsapp, email: contact.email }}>
+  <script define:vars={{ phone: contact.whatsapp, email: contact.email, endpoint: formEndpoint }}>
     const form = document.getElementById('enquiry');
-    let via = 'whatsapp';
-    form.querySelectorAll('button[type=submit]').forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(form));
-      const err = document.getElementById('form-error');
-      if (!d.name.trim() || !d.message.trim()) { err.hidden = false; return; }
+    const err = document.getElementById('form-error');
+    const btn = document.getElementById('send-btn');
+    const done = document.getElementById('enquiry-done');
+    const labels = { name: 'your name', email: 'a valid email', phone: 'a valid phone number', message: 'a short message' };
+
+    const check = () => {
+      const bad = ['name', 'email', 'phone', 'message'].filter((n) => { const el = form.elements[n]; el.value = el.value.trim(); const ok = el.checkValidity(); el.setAttribute('aria-invalid', String(!ok)); return !ok; });
+      if (bad.length) { err.textContent = 'Please add ' + bad.map((n) => labels[n]).join(', ') + '.'; err.hidden = false; form.elements[bad[0]].focus(); return null; }
       err.hidden = true;
-      const lines = [`Hi Brandooodle! I'm ${d.name.trim()}${d.business ? ' from ' + d.business.trim() : ''}.`, d.service ? `I'm interested in: ${d.service}.` : '', '', d.message.trim()].filter((x, i) => x || i === 2);
-      const text = lines.join('\n');
-      if (via === 'email') {
-        location.href = `mailto:${email}?subject=${encodeURIComponent('Enquiry from ' + (d.business || d.name))}&body=${encodeURIComponent(text)}`;
-      } else {
-        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      }
+      return Object.fromEntries(new FormData(form));
+    };
+    const summary = (d) => [
+      `Hi Brandooodle! I'm ${d.name}${d.business ? ' from ' + d.business : ''}.`,
+      `Email: ${d.email}`, `Phone: ${d.phone}`,
+      d.service ? `Interested in: ${d.service}` : '', '', d.message,
+    ].filter((x, i) => x || i === 4).join('\n');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = check(); if (!d) return;
+      if (d._honey) return;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `New enquiry from ${d.business || d.name}`,
+            _replyto: d.email, _template: 'table', _captcha: 'false',
+            Name: d.name, Business: d.business || '-', Email: d.email, Phone: d.phone,
+            Service: d.service || 'Not chosen', Message: d.message,
+          }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'Send failed');
+        form.hidden = true; done.hidden = false; done.focus();
+      } catch {
+        err.innerHTML = '';
+        err.append('Sorry, the form could not send right now. Please use WhatsApp, or email us at ');
+        const a = document.createElement('a'); a.href = `mailto:${email}?subject=${encodeURIComponent('Enquiry from ' + (d.business || d.name))}&body=${encodeURIComponent(summary(d))}`; a.textContent = email;
+        err.append(a, '.'); err.hidden = false;
+      } finally { btn.disabled = false; btn.innerHTML = 'Send enquiry <span class="arr" aria-hidden="true">→</span>'; }
+    });
+
+    document.getElementById('wa-btn').addEventListener('click', () => {
+      const d = check(); if (!d) return;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(summary(d))}`, '_blank', 'noopener');
     });
   </script>
 </Base>

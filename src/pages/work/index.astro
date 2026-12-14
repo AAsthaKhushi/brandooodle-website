@@ -18,7 +18,7 @@ const posts = [
   <section class="hero" style="padding-bottom:24px">
     <div class="wrap">
       <Label text="Our work" />
-      <h1>Brands we've doodled to life.</h1>
+      <h1>Brands we've <em>doodled</em> to life.</h1>
       <p class="lead">Full brand kits, packaging, social media and reels. Some are our own Originals, brands we invent to show how we think from first idea to final post. They are always labelled as concepts.</p>
       <div class="filters" role="group" aria-label="Filter work">
         {filters.map((f, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f}>{f}</button>)}
@@ -35,7 +35,7 @@ const posts = [
   <section class="section section--white">
     <div class="wrap">
       <Label text="Social media" />
-      <h2 class="reveal" style="margin-bottom:40px;max-width:20ch">Our own launch posts.</h2>
+      <h2 class="reveal" style="margin-bottom:40px;max-width:20ch">Our own <em>launch posts.</em></h2>
       <div class="showcase">
         {posts.map((p) => <figure class="reveal"><img src={p.src} alt={p.alt} loading="lazy" width="720" height="900" /></figure>)}
       </div>

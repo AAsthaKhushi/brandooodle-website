@@ -5,6 +5,7 @@ import WaIcon from '../components/WaIcon.astro';
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 const fullTitle = title === 'Home' ? 'Brandooodle | Brands, doodled to life.' : `${title} | Brandooodle`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
@@ -33,8 +34,8 @@ const org = {
   <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
   <link rel="apple-touch-icon" href="/brand/icon-192.png" />
   <meta name="theme-color" content="#FBF7F4" />
-  <link rel="preload" href="/fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Brandooodle" />
   <meta property="og:title" content={fullTitle} />
@@ -45,8 +46,10 @@ const org = {
   <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
 </head>
-<body>
+<body class={isHome ? 'home' : undefined}>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Brandooodle home"><img src="/brand/wordmark-light.svg" alt="Brandooodle" width="150" height="27" /></a>
@@ -55,7 +58,7 @@ const org = {
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        <a class="btn" href="/contact/">Get a quote</a>
+        <a class="btn" href="/contact/">Get a quote <span class="arr" aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -106,17 +109,63 @@ const org = {
       toggle.setAttribute('aria-expanded', String(!!open));
     });
 
+    // Stagger the children of grids and lists as they come into view
+    document.querySelectorAll('.grid, .cases, .showcase, .rows, .ticks, .audience, .cs-intro, .swatches').forEach((g) => {
+      g.classList.add('stagger', 'reveal');
+      Array.from(g.children).forEach((c, i) => { (c as HTMLElement).style.setProperty('--n', String(i)); c.classList.remove('reveal'); });
+    });
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    const masked = new Set(document.querySelectorAll('.home h2.reveal'));
+    document.querySelectorAll('.reveal, .home .marquee, .home .cta').forEach((el) => { if (!masked.has(el)) io.observe(el); });
+    // A clipped heading has no visible area, so watch its parent instead
+    masked.forEach((h) => {
+      const o = new IntersectionObserver((es) => { if (es[0].isIntersecting) { h.classList.add('in'); o.disconnect(); } }, { threshold: 0.2 });
+      o.observe(h.parentElement!);
+    });
+
+    // Scroll progress bar
+    const bar = document.querySelector<HTMLElement>('.progress');
+    const onProg = () => { const h = document.documentElement.scrollHeight - innerHeight; if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+    onProg(); addEventListener('scroll', onProg, { passive: true });
+
+    // Dark circle cursor
+    const cur = document.querySelector<HTMLElement>('.cursor');
+    if (cur && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.documentElement.classList.add('has-cursor');
+      let x = -100, y = -100, cx = -100, cy = -100;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      addEventListener('pointermove', (e) => {
+        x = e.clientX; y = e.clientY;
+        const t = e.target as Element;
+        cur.classList.toggle('big', !!t.closest('a, button, summary, [role=button], .case-card'));
+        cur.classList.toggle('hide', !!t.closest('input, textarea, select'));
+      }, { passive: true });
+      addEventListener('pointerdown', () => cur.classList.add('down'));
+      addEventListener('pointerup', () => cur.classList.remove('down'));
+      document.addEventListener('pointerleave', () => cur.classList.add('hide'));
+      document.addEventListener('pointerenter', () => cur.classList.remove('hide'));
+      const loop = () => { cx += (x - cx) * (still ? 1 : .25); cy += (y - cy) * (still ? 1 : .25); cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+      loop();
+    }
+
+    // Hero rings drift gently with the pointer
+    const par = document.querySelector<HTMLElement>('[data-parallax]');
+    if (par && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      addEventListener('pointermove', (e) => {
+        const dx = (e.clientX / innerWidth - .5) * 30, dy = (e.clientY / innerHeight - .5) * 20;
+        par.style.transform = `translate(${dx}px, ${dy}px)`;
+      }, { passive: true });
+    }
 
     // Process steps fill their ring one after another, like a carousel indicator
     document.querySelectorAll('.steps').forEach((list) => {
       const steps = list.querySelectorAll('.step');
       const so = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting) {
-          steps.forEach((s, i) => setTimeout(() => s.classList.add('on'), 250 * i));
+          steps.forEach((s, i) => setTimeout(() => s.classList.add('on'), 220 * i));
           so.disconnect();
         }
       }, { threshold: 0.4 });

@@ -11,6 +11,10 @@ export const contact = {
   linkedin: '', // add the LinkedIn page URL when it is ready
 };
 
+// Enquiry form delivery (FormSubmit). The first submission sends a one-time
+// activation email to this inbox; click it once and every enquiry after that arrives.
+export const formEndpoint = 'https://formsubmit.co/ajax/business@brandooodle.co.in';
+
 export const waLink = (text = "Hi Brandooodle! I'd like to talk about my brand.") =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 

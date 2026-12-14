@@ -199,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
       {
         label: 'Logo',
         title: 'Three rings in the middle of the name.',
-        text: 'A lowercase Poppins wordmark where the "ooo" becomes three rings, the first one filled. It comes with a services line, a tagline lock-up, a short "b" mark and the rings alone.',
+        text: 'A lowercase wordmark where the "ooo" becomes three rings, the first one filled. It comes with a services line, a tagline lock-up, a short "b" mark and the rings alone.',
         images: [
           { src: '/work/brandooodle/guide-logo-versions.webp', alt: 'Brandooodle logo versions on white, cream, ink and pink', wide: true },
           { src: '/work/brandooodle/guide-b-mark.webp', alt: 'Brandooodle b mark and rings symbol', wide: true },

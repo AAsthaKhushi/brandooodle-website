@@ -20,7 +20,7 @@ const care = [
   <section class="hero">
     <div class="wrap">
       <Label text="For tutors and coaching centres" />
-      <h1>Teach once. Reach every student.</h1>
+      <h1>Teach once. <em>Reach every student.</em></h1>
       <p class="lead">Learning animations, YouTube and Instagram, and a brand that parents trust, for Class 8 to 12, JEE and NEET. In English, Hindi or Hinglish, in your own voice or an AI voice.</p>
       <div class="btn-row">
         <a class="btn" href={waLink("Hi Brandooodle! I'm an educator and I'd like to talk about learning animations.")} target="_blank" rel="noopener"><WaIcon />Book a free intro call</a>
@@ -41,7 +41,7 @@ const care = [
   <section class="section section--ink" id="how">
     <div class="wrap">
       <Label text="How a learning animation is made" />
-      <h2 class="reveal" style="max-width:20ch;margin-bottom:48px">You share the chapter. We do the rest.</h2>
+      <h2 class="reveal" style="max-width:20ch;margin-bottom:48px">You share the chapter. <em>We do the rest.</em></h2>
       <div class="steps five">{animationSteps.map((s) => <div class="step"><strong>{s.name}</strong><span>{s.text}</span></div>)}</div>
       <div class="placeholder reveal" style="aspect-ratio:16/9;margin-top:56px;border-color:#444;color:#BDBDBD;max-width:860px">Sample learning animation coming soon: a Class 10 physics explainer with a Hinglish voice-over.</div>
     </div>
@@ -49,7 +49,7 @@ const care = [
 
   <section class="section">
     <div class="wrap split">
-      <div><Label text="Our promise to educators" /><h2 class="reveal">Careful with content. Careful with students.</h2></div>
+      <div><Label text="Our promise to educators" /><h2 class="reveal">Careful with content. <em>Careful with students.</em></h2></div>
       <ul class="rows reveal">{care.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}</ul>
     </div>
   </section>

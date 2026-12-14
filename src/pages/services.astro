@@ -9,7 +9,7 @@ import { services, process, faqs, waLink } from '../data/site';
   <section class="hero" style="padding-bottom:40px">
     <div class="wrap">
       <Label text="Services" />
-      <h1>Six services. One team.</h1>
+      <h1>Six services. <em>One team.</em></h1>
       <p class="lead">Pick one, or let us run all of them for you. Every project starts with a free intro call and a clear quote.</p>
       <nav class="jump" aria-label="Jump to a service">
         {services.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
@@ -40,14 +40,14 @@ import { services, process, faqs, waLink } from '../data/site';
   <section class="section">
     <div class="wrap">
       <Label text="How we work" />
-      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px">Four steps. No long briefs, no jargon.</h2>
+      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px">Four steps. <em>No long briefs,</em> no jargon.</h2>
       <div class="steps">{process.map((p) => <div class="step"><strong>{p.name}</strong><span>{p.text}</span></div>)}</div>
     </div>
   </section>
 
   <section class="section section--white">
     <div class="wrap split">
-      <div><Label text="FAQ" /><h2 class="reveal">Questions, answered.</h2></div>
+      <div><Label text="FAQ" /><h2 class="reveal">Questions, <em>answered.</em></h2></div>
       <div class="faq reveal">{faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>
