@@ -2,31 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import Cta from '../components/Cta.astro';
-import WaIcon from '../components/WaIcon.astro';
 import CaseCard from '../components/CaseCard.astro';
+import HeroJelly from '../components/HeroJelly.astro';
+import ScrollStory from '../components/ScrollStory.astro';
 import { caseStudies } from '../data/work';
-import { services, process, promises, faqs, waLink } from '../data/site';
+import { services, promises, faqs } from '../data/site';
 const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Animations', 'AI content'];
 ---
 <Base title="Home" description="Brandooodle is a small creative studio for small startups, small businesses and educators. Brand setup, brand management, social media, ads, animations and AI content, from one team.">
-  <section class="hero">
-    <div class="wrap">
-      <Label text="A small studio for small brands" />
-      <h1 class="hero-title" aria-label="Brands, doodled to life."><span class="w" aria-hidden="true" style="--d:0">Brands,</span> <span class="w doodled" aria-hidden="true" style="--d:1"><span class="ch" style="--i:0">d</span><span class="ch" style="--i:1">o</span><span class="ch" style="--i:2">o</span><span class="ch" style="--i:3">d</span><span class="ch" style="--i:4">l</span><span class="ch" style="--i:5">e</span><span class="ch" style="--i:6">d</span></span> <span class="w" aria-hidden="true" style="--d:2">to</span> <span class="w" aria-hidden="true" style="--d:3">life.</span></h1>
-      <p class="lead">Built for small startups, small business owners and small educators. We set up your brand, keep it consistent, run your social media and ads, and make animations, so you get one team every month instead of five freelancers.</p>
-      <div class="btn-row">
-        <a class="btn" href={waLink()} target="_blank" rel="noopener"><WaIcon />Chat on WhatsApp</a>
-        <a class="btn btn--ghost" href="/work/">See our work <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-      <div class="audience">
-        <a href="/services/#brand-setup" class="reveal"><strong>Small startups</strong><span>A name, a look and a voice from day one, then socials and ads that keep up.</span></a>
-        <a href="/services/#social-media" class="reveal"><strong>Small business owners</strong><span>Shops, clinics, cafés and local services. Regular posts and local ads.</span></a>
-        <a href="/educators/" class="reveal"><strong>Small educators</strong><span>Tutors and coaching centres. Posts students save, and learning animations.</span></a>
-      </div>
-    </div>
-    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero-rings-wrap" aria-hidden="true" data-parallax><svg class="hero-rings" viewBox="0 0 420 140"><circle cx="70" cy="70" r="52"/><circle cx="210" cy="70" r="52"/><circle cx="350" cy="70" r="52"/></svg></div>
-  </section>
+  <HeroJelly />
+  <ScrollStory />
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
@@ -66,15 +51,6 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <Label text="How we work" />
-      <h2 class="reveal" style="max-width:18ch;margin-bottom:48px">Four steps. <em>No long briefs,</em> no jargon.</h2>
-      <div class="steps">
-        {process.map((p) => <div class="step"><strong>{p.name}</strong><span>{p.text}</span></div>)}
-      </div>
-    </div>
-  </section>
 
   <section class="section section--white">
     <div class="wrap split">

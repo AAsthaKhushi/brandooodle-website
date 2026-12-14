@@ -1,0 +1,94 @@
+---
+// Home hero: big type on Ink. Letters jump and change colour as the pointer
+// passes; a trail of brand-coloured rings follows the pointer.
+import WaIcon from './WaIcon.astro';
+import { waLink } from '../data/site';
+
+const line1 = ['Brands,'];
+const line2 = ['to', 'life.'];
+const split = (w: string) => w.split('');
+---
+<section class="hero2" data-hero>
+  <canvas class="trail" aria-hidden="true"></canvas>
+  <svg class="h2-ring r1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" /></svg>
+  <svg class="h2-ring r2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" /></svg>
+  <svg class="h2-ring r3 filled" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" /></svg>
+  <svg class="h2-squiggle" viewBox="0 0 220 60" aria-hidden="true"><path d="M4 40 C 30 6, 52 6, 60 30 S 90 56, 104 30 S 140 4, 150 28 S 190 54, 216 18" /></svg>
+
+  <div class="wrap hero2-inner">
+    <p class="label hero2-label"><span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>A small studio for small brands</p>
+    <h1 class="jelly" aria-label="Brands, doodled to life.">
+      <span class="jline" aria-hidden="true">
+        {line1.map((w, wi) => <span class="jw">{split(w).map((c, ci) => <span class="l" style={`--k:${wi * 8 + ci}`}>{c}</span>)}</span>)}
+        {' '}
+        <span class="jw doodled2">{split('doodled').map((c, ci) => <span class="l" style={`--k:${8 + ci}`}>{c}</span>)}<svg class="underline" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 16 C 60 4, 120 22, 180 10 S 270 6, 296 14" /></svg></span>
+      </span>
+      <span class="jline" aria-hidden="true">
+        {line2.map((w, wi) => <><span class="jw">{split(w).map((c, ci) => <span class="l" style={`--k:${16 + wi * 4 + ci}`}>{c}</span>)}</span>{' '}</>)}
+      </span>
+    </h1>
+    <p class="hero2-lead">One team for your logo, your posts, your ads and your animations. Built for small startups, small business owners and small educators.</p>
+    <div class="btn-row">
+      <a class="btn btn--pink" href={waLink()} target="_blank" rel="noopener"><WaIcon />Chat on WhatsApp</a>
+      <a class="btn btn--line" href="/work/">See our work <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <p class="hero2-hint" aria-hidden="true">Move your mouse over the words</p>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !still) {
+    const colors = ['#FF3D7F', '#FFE3EC', '#FF8FB5', '#FFFFFF', '#C2185B'];
+    const letters = Array.from(hero.querySelectorAll<HTMLElement>('.jelly .l'));
+
+    // Letters jump and take a brand colour when the pointer passes over them;
+    // their neighbours get a smaller hop.
+    const kick = (el: HTMLElement | undefined, strength: number) => {
+      if (!el || el.classList.contains('hop')) return;
+      el.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+      el.style.setProperty('--h', `${-(14 + Math.random() * 18) * strength}%`);
+      el.style.setProperty('--r', `${(Math.random() * 16 - 8) * strength}deg`);
+      el.classList.add('hop');
+      el.addEventListener('animationend', () => el.classList.remove('hop'), { once: true });
+    };
+    letters.forEach((el, i) => {
+      el.addEventListener('pointerenter', () => { kick(el, 1); kick(letters[i - 1], .55); kick(letters[i + 1], .55); });
+    });
+
+    // Ring trail
+    const canvas = hero.querySelector<HTMLCanvasElement>('.trail')!;
+    const ctx = canvas.getContext('2d')!;
+    let dpr = 1;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = hero.clientWidth * dpr; canvas.height = hero.clientHeight * dpr; };
+    size(); addEventListener('resize', size);
+    type Dot = { x: number; y: number; r: number; life: number; c: string; fill: boolean; vx: number; vy: number };
+    const dots: Dot[] = [];
+    let lx = 0, ly = 0, n = 0, running = false;
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const b = hero.getBoundingClientRect();
+      const x = e.clientX - b.left, y = e.clientY - b.top;
+      const d = Math.hypot(x - lx, y - ly);
+      if (d < 14) return;
+      lx = x; ly = y; n++;
+      dots.push({ x, y, r: 5 + Math.random() * 9, life: 1, c: colors[n % colors.length], fill: n % 3 === 0, vx: (Math.random() - .5) * .6, vy: -.3 - Math.random() * .5 });
+      if (dots.length > 60) dots.shift();
+      if (!running) { running = true; requestAnimationFrame(draw); }
+    });
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = dots.length - 1; i >= 0; i--) {
+        const p = dots[i];
+        p.life -= .022; p.x += p.vx; p.y += p.vy;
+        if (p.life <= 0) { dots.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.beginPath(); ctx.arc(p.x * dpr, p.y * dpr, p.r * dpr * (1.4 - p.life * .4), 0, Math.PI * 2);
+        if (p.fill) { ctx.fillStyle = p.c; ctx.fill(); } else { ctx.strokeStyle = p.c; ctx.lineWidth = 2.5 * dpr; ctx.stroke(); }
+      }
+      ctx.globalAlpha = 1;
+      if (dots.length) requestAnimationFrame(draw); else running = false;
+    }
+  }
+</script>
