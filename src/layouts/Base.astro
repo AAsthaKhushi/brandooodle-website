@@ -18,7 +18,7 @@ const org = {
   url: 'https://brandooodle.co.in',
   logo: 'https://brandooodle.co.in/brand/icon-512.png',
   email: contact.email,
-  telephone: '+919204867393',
+  telephone: ['+919117581223', '+919204867393'],
   slogan: 'Brands, doodled to life.',
   sameAs: [contact.instagram, contact.linkedin].filter(Boolean),
 };
@@ -96,7 +96,7 @@ const org = {
           <ul>
             <li><a href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+            {contact.phones.map((ph) => <li><a href={ph.href}>{ph.label}</a></li>)}
             <li><a href={contact.instagram} target="_blank" rel="noopener">Instagram</a></li>
             {contact.linkedin && <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
           </ul>

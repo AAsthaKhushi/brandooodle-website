@@ -2,9 +2,13 @@
 // Mirrors brand-kit/SERVICES.md. The site never shows prices.
 
 export const contact = {
-  phone: '+91 92048 67393',
-  phoneHref: 'tel:+919204867393',
-  whatsapp: '919204867393',
+  // WhatsApp buttons go to the first number; both are shown as contact numbers.
+  phones: [
+    { label: '+91 91175 81223', href: 'tel:+919117581223' },
+    { label: '+91 92048 67393', href: 'tel:+919204867393' },
+  ],
+  whatsappLabel: '+91 91175 81223',
+  whatsapp: '919117581223',
   email: 'business@brandooodle.co.in',
   instagram: 'https://www.instagram.com/brandooodle_official/',
   instagramHandle: '@brandooodle_official',
