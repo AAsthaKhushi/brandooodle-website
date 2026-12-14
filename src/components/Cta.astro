@@ -1,19 +1,74 @@
 ---
-import { waLink } from '../data/site';
+// Closing section on every page: deep green, huge type with jumping letters,
+// one hand-underlined word and floating stickers.
+import { waLink, contact } from '../data/site';
 import WaIcon from './WaIcon.astro';
-const { title = "Let's make your brand <em>impossible to scroll past.</em>", text = 'Tell us about your brand. We reply on WhatsApp, usually the same day, and set up a free intro call.' } = Astro.props;
+const {
+  title = "Let's make your brand impossible to scroll past.",
+  mark = 'impossible',
+  text = 'Tell us about your brand in a few lines. A real person replies, usually the same day.',
+} = Astro.props;
+const words = title.split(' ');
+let k = 0;
 ---
-<section class="section--tight">
-  <div class="wrap">
-    <div class="cta reveal">
-      <p class="label" style="color:#BDBDBD"><span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>Start a project</p>
-      <h2 set:html={title} />
-      <p class="muted" style="color:#BDBDBD;margin-top:20px;max-width:46ch">{text}</p>
-      <div class="btn-row">
-        <a class="btn" href={waLink()} target="_blank" rel="noopener"><WaIcon />Chat on WhatsApp</a>
-        <a class="btn btn--ghost" href="/contact/">Send an enquiry</a>
-      </div>
-      <svg class="cta-rings" viewBox="0 0 300 300" aria-hidden="true"><circle cx="60" cy="230" r="40"/><circle cx="160" cy="230" r="40"/><circle cx="260" cy="230" r="40"/></svg>
+<section class="finale" data-finale>
+  <svg class="stk stk-burst" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M60 4l9 22 21-11-3 24 24 3-17 17 17 17-24 3 3 24-21-11-9 22-9-22-21 11 3-24-24-3 17-17L5 46l24-3-3-24 21 11z" />
+    <text x="60" y="68" text-anchor="middle">Say hi!</text>
+  </svg>
+  <svg class="stk stk-face" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="44" /><circle class="eye" cx="36" cy="42" r="5" /><circle class="eye" cx="64" cy="42" r="5" /><path d="M30 60 Q50 80 70 60" />
+  </svg>
+  <svg class="stk stk-pencil" viewBox="0 0 120 120" aria-hidden="true">
+    <g transform="rotate(-35 60 60)"><rect x="20" y="48" width="68" height="24" rx="4" class="body" /><rect x="20" y="48" width="14" height="24" rx="4" class="cap" /><path d="M88 48 L108 60 L88 72 Z" class="tip" /><path d="M100 55 L108 60 L100 65 Z" class="lead" /></g>
+  </svg>
+  <svg class="stk stk-rings" viewBox="0 0 150 50" aria-hidden="true"><circle cx="25" cy="25" r="17" /><circle cx="75" cy="25" r="17" /><circle cx="125" cy="25" r="17" /></svg>
+
+  <div class="wrap finale-inner">
+    <p class="finale-kicker"><span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>Start a project</p>
+    <h2 class="finale-title" aria-label={title}>
+      {words.map((w) => {
+        const marked = w.replace(/[^\w']/g, '').toLowerCase() === mark.replace(/[^\w']/g, '').toLowerCase();
+        return (
+          <>
+            <span class={marked ? 'fw marked' : 'fw'} aria-hidden="true">
+              {w.split('').map((c) => <span class="l" style={`--k:${k++}`}>{c}</span>)}
+              {marked && <svg class="fline" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 14 C 70 22, 150 4, 296 12" /></svg>}
+            </span>{' '}
+          </>
+        );
+      })}
+    </h2>
+    <div class="finale-sub">
+      <svg class="finale-arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4 L34 18 L20 22 L14 36 Z" /></svg>
+      <span class="finale-chip" aria-hidden="true">Usually same day</span>
+      <p>{text}</p>
+    </div>
+    <div class="finale-actions">
+      <a class="btn finale-btn" href="/contact/">Send us a brief <span class="arr" aria-hidden="true">→</span></a>
+      <a class="finale-link" href={waLink()} target="_blank" rel="noopener"><WaIcon />WhatsApp us</a>
+      <a class="finale-link" href={`mailto:${contact.email}`}>{contact.email}</a>
     </div>
   </div>
 </section>
+
+<script>
+  const fin = document.querySelector<HTMLElement>('[data-finale]');
+  if (fin) {
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { fin.classList.add('in'); io.disconnect(); } }, { threshold: .25 });
+    io.observe(fin);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const colors = ['#FF3D7F', '#FFE3EC', '#A9CDB5', '#FF8FB5', '#FFFFFF'];
+      const letters = Array.from(fin.querySelectorAll<HTMLElement>('.finale-title .l'));
+      const kick = (el: HTMLElement | undefined, s: number) => {
+        if (!el || el.classList.contains('hop')) return;
+        el.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+        el.style.setProperty('--h', `${-(14 + Math.random() * 18) * s}%`);
+        el.style.setProperty('--r', `${(Math.random() * 16 - 8) * s}deg`);
+        el.classList.add('hop');
+        el.addEventListener('animationend', () => el.classList.remove('hop'), { once: true });
+      };
+      letters.forEach((el, i) => el.addEventListener('pointerenter', () => { kick(el, 1); kick(letters[i - 1], .55); kick(letters[i + 1], .55); }));
+    }
+  }
+</script>

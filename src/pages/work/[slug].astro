@@ -76,5 +76,5 @@ const ctaTitle = c.kind === 'own' ? 'Want a kit like ours for your brand?' : 'Wa
     <a class="next-case" href={`/work/${next.slug}/`}><span><small class="muted">Next case study</small><br /><strong>{next.name}</strong></span><span class="btn btn--ghost">View</span></a>
   </div>
 
-  <Cta title={ctaTitle} />
+  <Cta title={ctaTitle} mark={c.kind === 'own' ? 'kit' : 'brand'} />
 </Base>

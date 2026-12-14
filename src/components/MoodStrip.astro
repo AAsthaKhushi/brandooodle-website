@@ -1,0 +1,42 @@
+---
+// Two rows of colourful photos that slide in opposite directions as you scroll.
+// These are free stock photos for mood only: never caption them as our work.
+import Label from './Label.astro';
+const rowA = ['palette', 'brush-stroke', 'pink-gradient', 'ink-smoke', 'swatches', 'colour-corridor', 'pink-glow'];
+const rowB = ['abstract-paint', 'brushes', 'pink-smoke', 'pastel-sphere', 'wave', 'rainbow-blur', 'designer'];
+---
+<section class="mood" data-mood aria-label="Studio mood">
+  <div class="wrap mood-head">
+    <Label text="Studio mood" />
+    <h2 class="reveal">Colour, motion and <em>a lot of doodling.</em></h2>
+  </div>
+  <div class="mood-row" data-dir="-1">
+    {rowA.map((k, i) => <figure class={`mf mf${i % 3}`}><img src={`/mood/${k}-s.webp`} alt="" loading="lazy" decoding="async" /></figure>)}
+  </div>
+  <div class="mood-row" data-dir="1">
+    {rowB.map((k, i) => <figure class={`mf mf${(i + 1) % 3}`}><img src={`/mood/${k}-s.webp`} alt="" loading="lazy" decoding="async" /></figure>)}
+  </div>
+</section>
+
+<script>
+  const mood = document.querySelector<HTMLElement>('[data-mood]');
+  if (mood && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rows = Array.from(mood.querySelectorAll<HTMLElement>('.mood-row'));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const b = mood.getBoundingClientRect();
+      const p = (innerHeight - b.top) / (innerHeight + b.height); // 0 → 1 while it crosses the screen
+      if (p < -0.1 || p > 1.1) return;
+      rows.forEach((r) => {
+        const dir = Number(r.dataset.dir);
+        const span = r.scrollWidth - innerWidth;
+        const x = dir < 0 ? -span * p : -span * (1 - p);
+        r.style.transform = `translate3d(${x}px,0,0)`;
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

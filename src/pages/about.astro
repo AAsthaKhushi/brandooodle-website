@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PagePhoto from '../components/PagePhoto.astro';
 import Label from '../components/Label.astro';
 import Cta from '../components/Cta.astro';
 import { process, promises } from '../data/site';
@@ -17,6 +18,8 @@ const who = [
       <p class="lead">A clear brand, fresh content every week and ads that reach the right people, without hiring a whole marketing team. We started Brandooodle in 2026 to give small brands the kind of care big brands get.</p>
     </div>
   </section>
+  <PagePhoto src="/mood/brushes.webp" pos="center 40%" />
+
   <section class="section section--white">
     <div class="wrap">
       <Label text="Who we work with" />

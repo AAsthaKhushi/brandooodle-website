@@ -18,12 +18,15 @@ export const formEndpoint = 'https://formsubmit.co/ajax/business@brandooodle.co.
 export const waLink = (text = "Hi Brandooodle! I'd like to talk about my brand.") =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export const nav = [
-  { href: '/services/', label: 'Services' },
+// Main menu. `menu` adds a dropdown (filled in by the layout for Services and Work).
+export const nav: { href: string; label: string; menu?: 'services' | 'work' }[] = [
+  { href: '/', label: 'Home' },
+  { href: '/services/', label: 'Services', menu: 'services' },
   { href: '/educators/', label: 'For educators' },
-  { href: '/work/', label: 'Work' },
+  { href: '/work/', label: 'Work', menu: 'work' },
   { href: '/originals/', label: 'Originals' },
   { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 export type Service = {

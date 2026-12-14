@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { nav, contact, waLink, services } from '../data/site';
 import WaIcon from '../components/WaIcon.astro';
+import { caseStudies } from '../data/work';
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
@@ -57,7 +58,21 @@ const org = {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        {nav.map((n) => {
+          const current = (n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined;
+          if (!n.menu) return <a href={n.href} aria-current={current}>{n.label}</a>;
+          const items = n.menu === 'services'
+            ? services.map((s) => ({ href: `/services/#${s.id}`, label: s.name, note: s.short }))
+            : [...caseStudies.map((c) => ({ href: `/work/${c.slug}/`, label: c.name, note: c.kindLabel })), { href: '/work/', label: 'All work', note: 'Every project in one place' }];
+          return (
+            <div class="nav-drop">
+              <a href={n.href} aria-current={current}>{n.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></a>
+              <div class="drop" role="group" aria-label={n.label}>
+                {items.map((i) => <a href={i.href}><strong>{i.label}</strong><span>{i.note}</span></a>)}
+              </div>
+            </div>
+          );
+        })}
         <a class="btn" href="/contact/">Get a quote <span class="arr" aria-hidden="true">→</span></a>
       </nav>
     </div>

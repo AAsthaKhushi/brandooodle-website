@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PagePhoto from '../components/PagePhoto.astro';
 import Label from '../components/Label.astro';
 import Cta from '../components/Cta.astro';
 import WaIcon from '../components/WaIcon.astro';
@@ -29,6 +30,8 @@ const care = [
     </div>
   </section>
 
+  <PagePhoto src="/mood/desk.webp" pos="center" />
+
   <section class="section section--white">
     <div class="wrap">
       <Label text="What we make for educators" />
@@ -53,5 +56,5 @@ const care = [
       <ul class="rows reveal">{care.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}</ul>
     </div>
   </section>
-  <Cta title="Let's make lessons students actually watch." />
+  <Cta title="Let's make lessons students actually watch." mark="watch" />
 </Base>

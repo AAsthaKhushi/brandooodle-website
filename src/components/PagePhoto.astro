@@ -1,0 +1,10 @@
+---
+// A wide photo band under an inner page's hero. Stock photo, mood only.
+const { src, pos = 'center' } = Astro.props;
+---
+<div class="wrap">
+  <figure class="page-photo reveal" aria-hidden="true">
+    <img src={src} alt="" loading="lazy" decoding="async" style={`object-position:${pos}`} />
+    <svg class="pp-rings" viewBox="0 0 150 50"><circle cx="25" cy="25" r="17" /><circle cx="75" cy="25" r="17" /><circle cx="125" cy="25" r="17" /></svg>
+  </figure>
+</div>

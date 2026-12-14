@@ -5,8 +5,10 @@ import Cta from '../components/Cta.astro';
 import CaseCard from '../components/CaseCard.astro';
 import HeroJelly from '../components/HeroJelly.astro';
 import ScrollStory from '../components/ScrollStory.astro';
+import MoodStrip from '../components/MoodStrip.astro';
 import { caseStudies } from '../data/work';
 import { services, promises, faqs } from '../data/site';
+const peek: Record<string, string> = { 'brand-setup': 'swatches', 'brand-management': 'colour-corridor', 'social-media': 'designer', marketing: 'abstract-paint', animations: 'swirl', 'ai-content': 'pastel-sphere' };
 const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Animations', 'AI content'];
 ---
 <Base title="Home" description="Brandooodle is a small creative studio for small startups, small businesses and educators. Brand setup, brand management, social media, ads, animations and AI content, from one team.">
@@ -19,6 +21,8 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     </div>
   </div>
 
+  <MoodStrip />
+
   <section class="section">
     <div class="wrap split">
       <div>
@@ -26,10 +30,11 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
         <h2 class="reveal">Everything your brand needs, <em>under one roof.</em></h2>
         <p class="lead muted reveal" style="margin-top:20px">Pick one service, or let us run all of them for you.</p>
         <div class="btn-row"><a class="btn btn--ghost" href="/services/">All services</a></div>
+        <figure class="wwd-photo reveal" aria-hidden="true"><img src="/mood/palette-s.webp" alt="" loading="lazy" decoding="async" /></figure>
       </div>
-      <ul class="rows reveal">
+      <ul class="rows reveal" data-peek>
         {services.map((s) => (
-          <li><a href={`/services/#${s.id}`}><div><strong>{s.name}</strong><span>{s.short}</span></div><i class="dot" aria-hidden="true"></i></a></li>
+          <li><a href={`/services/#${s.id}`} data-img={`/mood/${peek[s.id]}-s.webp`}><div><strong>{s.name}</strong><span>{s.short}</span></div><i class="dot" aria-hidden="true"></i></a></li>
         ))}
       </ul>
     </div>
@@ -79,3 +84,29 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
 
   <Cta />
 </Base>
+
+<script>
+  // Hovering a service shows a photo that follows the mouse
+  const list = document.querySelector<HTMLElement>('[data-peek]');
+  if (list && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const peek = document.createElement('img');
+    peek.className = 'peek'; peek.alt = ''; peek.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(peek);
+    let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0;
+    const loop = () => {
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      peek.style.transform = `translate3d(${x}px,${y}px,0) translate(28px,-50%) rotate(${(tx - x) * .05}deg)`;
+      raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(loop) : 0;
+    };
+    list.querySelectorAll<HTMLAnchorElement>('a[data-img]').forEach((a) => {
+      a.addEventListener('pointerenter', (e) => {
+        peek.src = a.dataset.img!;
+        if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
+        on = true; peek.classList.add('on');
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+    });
+    list.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
+    list.addEventListener('pointerleave', () => { on = false; peek.classList.remove('on'); });
+  }
+</script>
