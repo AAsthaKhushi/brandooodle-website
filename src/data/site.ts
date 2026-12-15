@@ -4,11 +4,10 @@
 export const contact = {
   // WhatsApp buttons go to the first number; both are shown as contact numbers.
   phones: [
-    { label: '+91 91175 81223', href: 'tel:+919117581223' },
     { label: '+91 92048 67393', href: 'tel:+919204867393' },
   ],
-  whatsappLabel: '+91 91175 81223',
-  whatsapp: '919117581223',
+  whatsappLabel: '+91 92048 67393',
+  whatsapp: '919204867393',
   email: 'business@brandooodle.co.in',
   instagram: 'https://www.instagram.com/brandooodle_official/',
   instagramHandle: '@brandooodle_official',
