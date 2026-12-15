@@ -11,6 +11,26 @@ const offers = [
   { name: 'Brand setup for tutors', text: 'A logo, colours, profile pictures, banners and post templates, so your coaching centre looks established from day one.' },
   { name: 'Ads for admissions', text: 'Meta and YouTube campaigns for admission season, aimed at parents and students in your area.' },
 ];
+const clients = [
+  {
+    name: 'GRIT Classes',
+    logo: '/clients/grit-classes-logo.webp',
+    what: 'JEE coaching',
+    made: 'A promo film for JEE Main and Advanced: mentor introduction, student results and testimonials, in the GRIT brand look.',
+    video: '/clients/grit-classes.mp4',
+    poster: '/clients/grit-classes-poster.webp',
+    shape: 'wide',
+  },
+  {
+    name: 'EasyLearn Innovations',
+    logo: '/clients/easylearn-logo.webp',
+    what: 'NEET biology',
+    made: 'Easy Biology "See it in 30 seconds": short NEET-style learning animations for Instagram and YouTube Shorts.',
+    video: '/clients/easylearn.mp4',
+    poster: '/clients/easylearn-poster.webp',
+    shape: 'tall',
+  },
+];
 const care = [
   { name: 'You approve all academic content', text: 'Every script and video is checked by you before it goes out.' },
   { name: 'Student data, handled with care', text: "We need a parent's consent for anyone under 18, and we never use a student's name or photo without it." },
@@ -32,6 +52,30 @@ const care = [
 
   <PagePhoto src="/mood/desk.webp" pos="center" />
 
+  <section class="section clients">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:48px">
+        <div><Label text="Educators we work with" /><h2 class="reveal">Real classes. <em>Real videos.</em></h2></div>
+        <p class="muted reveal">Coaching centres that trust us with their brand and their lessons. Press play to see the work.</p>
+      </div>
+      <div class="client-grid">
+        {clients.map((c) => (
+          <article class={`client-card reveal client-card--${c.shape}`}>
+            <div class="client-video"><video src={c.video} poster={c.poster} controls playsinline preload="none" aria-label={`Video we made for ${c.name}`}></video></div>
+            <div class="client-meta">
+              <img class="client-logo" src={c.logo} alt={`${c.name} logo`} loading="lazy" />
+              <div>
+                <span class="tag client-tag">Client · {c.what}</span>
+                <h3>{c.name}</h3>
+                <p class="muted">{c.made}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section section--white">
     <div class="wrap">
       <Label text="What we make for educators" />
@@ -46,7 +90,6 @@ const care = [
       <Label text="How a learning animation is made" />
       <h2 class="reveal" style="max-width:20ch;margin-bottom:48px">You share the chapter. <em>We do the rest.</em></h2>
       <div class="steps five">{animationSteps.map((s) => <div class="step"><strong>{s.name}</strong><span>{s.text}</span></div>)}</div>
-      <div class="placeholder reveal" style="aspect-ratio:16/9;margin-top:56px;border-color:#444;color:#BDBDBD;max-width:860px">Sample learning animation coming soon: a Class 10 physics explainer with a Hinglish voice-over.</div>
     </div>
   </section>
 
