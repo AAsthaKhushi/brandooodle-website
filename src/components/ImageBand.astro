@@ -1,0 +1,18 @@
+---
+// Full-bleed band that shows one of our own campaign images large, with a short
+// line of copy beside it. variant: dark (image blends into black), card (image in
+// a rounded frame), sky (blurred copy of the image fills the band).
+import Label from './Label.astro';
+const { src, alt, label, title, text, cta, href = '/contact/', variant = 'dark', side = 'right', bg } = Astro.props;
+---
+<section class={`band band--${variant} band--${side}`} style={bg ? `--band-bg:url(${bg})` : undefined}>
+  <div class="band-inner">
+    <div class="band-copy reveal">
+      {label && <Label text={label} />}
+      <h2 set:html={title} />
+      {text && <p>{text}</p>}
+      {cta && <a class="btn band-btn" href={href}>{cta} <span class="arr" aria-hidden="true">→</span></a>}
+    </div>
+    <figure class="band-media reveal"><img src={src} alt={alt} loading="lazy" decoding="async" /></figure>
+  </div>
+</section>

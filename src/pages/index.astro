@@ -6,6 +6,7 @@ import CaseCard from '../components/CaseCard.astro';
 import HeroJelly from '../components/HeroJelly.astro';
 import ScrollStory from '../components/ScrollStory.astro';
 import MoodStrip from '../components/MoodStrip.astro';
+import ImageBand from '../components/ImageBand.astro';
 import { caseStudies } from '../data/work';
 import { services, promises, faqs } from '../data/site';
 const peek: Record<string, string> = { 'brand-setup': 'swatches', 'brand-management': 'colour-corridor', 'social-media': 'designer', marketing: 'abstract-paint', animations: 'swirl', 'ai-content': 'pastel-sphere' };
@@ -39,6 +40,8 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
       </ul>
     </div>
   </section>
+
+  <ImageBand variant="sky" side="right" src="/showcase/laptop.webp" alt="A laptop held up against a blue sky, showing a Brandooodle website: We bring your brand to life." label="Brands, doodled to life" title="Your brand, <em>everywhere</em> it shows up." text="Your logo, your website, your posts and your ads, all looking like one brand. That's what we build, and keep up for you." cta="Explore our services" href="/services/" />
 
   <section class="section section--ink">
     <div class="wrap">

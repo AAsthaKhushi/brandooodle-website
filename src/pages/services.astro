@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PagePhoto from '../components/PagePhoto.astro';
+import ImageBand from '../components/ImageBand.astro';
 import Label from '../components/Label.astro';
 import Cta from '../components/Cta.astro';
 import WaIcon from '../components/WaIcon.astro';
@@ -18,7 +18,7 @@ import { services, process, faqs, waLink } from '../data/site';
     </div>
   </section>
 
-  <PagePhoto src="/mood/swatches.webp" pos="center 35%" />
+  <ImageBand variant="dark" side="right" src="/showcase/services-grid.webp" alt="What can we do for you? Branding and identity, social media management, everyday content, ads and performance, Meta AI and AI content, and digital marketing strategy." label="What can we do for you?" title="Pick a note. <em>We'll handle the rest.</em>" text="Branding, social media, everyday content, ads, AI content and a clear marketing plan. Start with one, or hand us the whole board." cta="Let's build your brand" />
 
   <section class="section--tight section--white">
     <div class="wrap">

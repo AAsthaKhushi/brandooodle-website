@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PagePhoto from '../components/PagePhoto.astro';
+import ImageBand from '../components/ImageBand.astro';
 import Label from '../components/Label.astro';
 import Cta from '../components/Cta.astro';
 import WaIcon from '../components/WaIcon.astro';
@@ -40,7 +40,7 @@ const examples = caseStudies.filter((c) => c.kind === 'concept');
     </div>
   </section>
 
-  <PagePhoto src="/mood/brush-stroke.webp" pos="center 60%" />
+  <ImageBand variant="card" side="left" src="/showcase/speed-up.webp" alt="Let us speed up your brand: a tortoise on a skateboard, about to be flicked forward by a hand." label="Let us speed up your brand" title="Slow and steady is fine. <em>Faster is better.</em>" text="Most small businesses post when they remember. We plan, design and post every week, so your shop keeps moving even on your busiest days." cta="Get a quote" />
 
   <section class="section section--white">
     <div class="wrap">
