@@ -29,7 +29,7 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
       <div>
         <Label text="What we do" />
         <h2 class="reveal">Everything your brand needs, <em>under one roof.</em></h2>
-        <p class="lead muted reveal" style="margin-top:20px">Pick one service, or let us run all of them for you.</p>
+        <p class="lead muted reveal" style="margin-top:20px">Start with one service, or let us run all six.</p>
         <div class="btn-row"><a class="btn btn--ghost" href="/services/">All services</a></div>
         <figure class="wwd-photo reveal" aria-hidden="true"><img src="/mood/palette-s.webp" alt="" loading="lazy" decoding="async" /></figure>
       </div>
@@ -41,7 +41,7 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     </div>
   </section>
 
-  <ImageBand variant="sky" side="right" src="/showcase/laptop.webp" alt="A laptop held up against a blue sky, showing a Brandooodle website: We bring your brand to life." label="Brands, doodled to life" title="Your brand, <em>everywhere</em> it shows up." text="Your logo, your website, your posts and your ads, all looking like one brand. That's what we build, and keep up for you." cta="Explore our services" href="/services/" />
+  <ImageBand variant="sky" side="right" src="/showcase/laptop.webp" alt="A laptop held up against a blue sky, showing a Brandooodle website: We bring your brand to life." label="Brands, doodled to life" title="Your brand, <em>everywhere</em> it shows up." text="Your logo, website, posts and ads, working as one brand. We build it, then keep it consistent." cta="Explore our services" href="/services/" />
 
   <section class="section section--ink">
     <div class="wrap">
@@ -50,7 +50,7 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
           <Label text="Our work" />
           <h2 class="reveal">From first doodle to a brand that <em>grows.</em></h2>
         </div>
-        <p class="muted reveal">Complete brand kits with packaging, social media and reels. Tiffinwala Co. and Mitti &amp; Mane are Brandooodle Originals: brands we invented to show exactly how we work.</p>
+        <p class="muted reveal">Complete brand kits: packaging, social media and reels. Tiffinwala Co. and Mitti &amp; Mane are Brandooodle Originals, concept brands we created to show our process.</p>
       </div>
       <div class="cases">
         {caseStudies.map((c) => <CaseCard c={c} />)}
@@ -64,8 +64,8 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     <div class="wrap split">
       <div>
         <Label text="Our promises" />
-        <h2 class="reveal">Growth you can <em>actually</em> trust.</h2>
-        <p class="lead muted reveal" style="margin-top:20px">Honest work, in plain words. Here's what we will never do.</p>
+        <h2 class="reveal">Growth you can <em>trust.</em></h2>
+        <p class="lead muted reveal" style="margin-top:20px">Plain words, honest work. Here is what we will never do.</p>
       </div>
       <ul class="rows reveal">
         {promises.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}
@@ -98,7 +98,7 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0;
     const loop = () => {
       x += (tx - x) * .18; y += (ty - y) * .18;
-      peek.style.transform = `translate3d(${x}px,${y}px,0) translate(28px,-50%) rotate(${(tx - x) * .05}deg)`;
+      peek.style.transform = `translate3d(${x}px,${y}px,0) translate(28px,-50%) rotate(0deg)`;
       raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(loop) : 0;
     };
     list.querySelectorAll<HTMLAnchorElement>('a[data-img]').forEach((a) => {

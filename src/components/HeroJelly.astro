@@ -33,7 +33,7 @@ const split = (w: string) => w.split('');
         {line2.map((w, wi) => <><span class="jw">{split(w).map((c, ci) => <span class="l" style={`--k:${16 + wi * 4 + ci}`}>{c}</span>)}</span>{' '}</>)}
       </span>
     </h1>
-    <p class="hero2-lead">One team for your logo, your posts, your ads and your animations. Built for small startups, small business owners and small educators.</p>
+    <p class="hero2-lead">One team for your logo, posts, ads and animations. Built for startups, small businesses and educators.</p>
     <div class="btn-row">
       <a class="btn btn--pink" href={waLink()} target="_blank" rel="noopener"><WaIcon />Chat on WhatsApp</a>
       <a class="btn btn--line" href="/work/">See our work <span class="arr" aria-hidden="true">→</span></a>
@@ -46,7 +46,7 @@ const split = (w: string) => w.split('');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (hero && !still) {
-    const colors = ['#FF3D7F', '#A9CDB5', '#FF8FB5', '#FFFFFF', '#8DB09A', '#FFE3EC'];
+    const colors = ['#FF3D7F', '#FFE3EC', '#FF8FB5', '#A9CDB5'];
     const letters = Array.from(hero.querySelectorAll<HTMLElement>('.jelly .l'));
 
     // Letters jump and take a brand colour when the pointer passes over them;
@@ -54,8 +54,8 @@ const split = (w: string) => w.split('');
     const kick = (el: HTMLElement | undefined, strength: number) => {
       if (!el || el.classList.contains('hop')) return;
       el.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
-      el.style.setProperty('--h', `${-(14 + Math.random() * 18) * strength}%`);
-      el.style.setProperty('--r', `${(Math.random() * 16 - 8) * strength}deg`);
+      el.style.setProperty('--h', `${-(10 + Math.random() * 10) * strength}%`);
+      el.style.setProperty('--r', `${(Math.random() * 6 - 3) * strength}deg`);
       el.classList.add('hop');
       el.addEventListener('animationend', () => el.classList.remove('hop'), { once: true });
     };
@@ -85,10 +85,10 @@ const split = (w: string) => w.split('');
       const b = hero.getBoundingClientRect();
       const x = e.clientX - b.left, y = e.clientY - b.top;
       const d = Math.hypot(x - lx, y - ly);
-      if (d < 14) return;
+      if (d < 22) return;
       lx = x; ly = y; n++;
       dots.push({ x, y, r: 5 + Math.random() * 9, life: 1, c: colors[n % colors.length], fill: n % 3 === 0, vx: (Math.random() - .5) * .6, vy: -.3 - Math.random() * .5 });
-      if (dots.length > 60) dots.shift();
+      if (dots.length > 28) dots.shift();
       if (!running) { running = true; requestAnimationFrame(draw); }
     });
     function draw() {
