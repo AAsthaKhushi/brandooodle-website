@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PagePhoto from '../components/PagePhoto.astro';
+import Label from '../components/Label.astro';
+import Cta from '../components/Cta.astro';
+import WaIcon from '../components/WaIcon.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { waLink } from '../data/site';
+import { caseStudies } from '../data/work';
+const offers = [
+  { name: 'A look people remember', text: 'Logo, colours, signboard, menu cards, packaging and post templates, so your shop looks the same everywhere.' },
+  { name: 'Social media, every week', text: 'Instagram and Facebook posts, reels and stories, plus festival and new-arrival posts, planned a month ahead.' },
+  { name: 'Ads for people nearby', text: 'Meta and Google ads aimed at people in your area, so more of them walk in, call or message.' },
+  { name: 'Reels and product videos', text: 'Short promo reels, logo animations and product videos, voiced in English, Hindi or Hinglish.' },
+];
+const steps = [
+  { name: 'Free intro call', text: 'Tell us about your shop and your customers' },
+  { name: 'Your plan', text: 'What we post, where, and how often' },
+  { name: 'We create', text: 'Posts, reels and ads in your brand look' },
+  { name: 'You approve', text: 'Nothing goes live without your OK' },
+  { name: 'We grow it', text: 'We post, check what worked, and do more of it' },
+];
+const care = [
+  { name: 'One team, one WhatsApp chat', text: 'No running between a designer, a video person and an ads agency.' },
+  { name: 'You approve every post', text: 'Nothing goes out in your name without your OK.' },
+  { name: 'No fake followers or reviews', text: 'Real people only. Bought numbers hurt your shop and your reach.' },
+];
+const examples = caseStudies.filter((c) => c.kind === 'concept');
+---
+<Base title="For small businesses" description="Branding, social media, local ads and reels for shops, cafés, clinics, salons and local services. One small team, one WhatsApp chat.">
+  <section class="hero">
+    <div class="wrap">
+      <Label text="For shops, cafés, clinics and local services" />
+      <h1>Be the name <em>your street remembers.</em></h1>
+      <p class="lead">A look people recognise, posts every week and local ads that bring people through your door. One team to message on WhatsApp, so you can keep running your business.</p>
+      <div class="btn-row">
+        <a class="btn" href={waLink("Hi Brandooodle! I run a small business and I'd like to talk about my brand.")} target="_blank" rel="noopener"><WaIcon />Book a free intro call</a>
+        <a class="btn btn--ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <PagePhoto src="/mood/brush-stroke.webp" pos="center 60%" />
+
+  <section class="section section--white">
+    <div class="wrap">
+      <Label text="What we do for small businesses" />
+      <div class="grid grid-2" style="margin-top:12px">
+        {offers.map((o, i) => <div class="card reveal"><span class={i === 0 ? 'num filled' : 'num'}>{i + 1}</span><h3>{o.name}</h3><p class="muted">{o.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="how">
+    <div class="wrap">
+      <Label text="How it works" />
+      <h2 class="reveal" style="max-width:20ch;margin-bottom:48px">You run the shop. <em>We run the brand.</em></h2>
+      <div class="steps five">{steps.map((s) => <div class="step"><strong>{s.name}</strong><span>{s.text}</span></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split" style="align-items:end;margin-bottom:48px">
+        <div><Label text="See it in action" /><h2 class="reveal">Brands we built <em>to show how.</em></h2></div>
+        <p class="muted reveal">Tiffinwala Co. and Mitti &amp; Mane are Brandooodle Originals: concept brands we invented to show the kind of kit a small business gets.</p>
+      </div>
+      <div class="cases">{examples.map((c) => <CaseCard c={c} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap split">
+      <div><Label text="Our promise to small businesses" /><h2 class="reveal">Simple to work with. <em>Honest about results.</em></h2></div>
+      <ul class="rows reveal">{care.map((p) => <li><div class="row"><div><strong>{p.name}</strong><span>{p.text}</span></div></div></li>)}</ul>
+    </div>
+  </section>
+  <Cta title="Let's get your shop noticed." mark="noticed" />
+</Base>

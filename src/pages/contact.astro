@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Label from '../components/Label.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { contact, services, waLink, formEndpoint } from '../data/site';
+import { contact, services, waLink, waLinkTo, formEndpoint } from '../data/site';
 ---
 <Base title="Contact" description="Talk to Brandooodle on WhatsApp, by email or phone. Free intro call and a clear quote before we start.">
   <section class="hero">
@@ -12,7 +12,7 @@ import { contact, services, waLink, formEndpoint } from '../data/site';
         <h1 style="font-size:clamp(40px,6vw,64px)">Let's <em>doodle</em> your brand to life.</h1>
         <p class="lead" style="margin-top:20px">Tell us a little about your brand. We reply on WhatsApp or email, set up a free intro call, and send a clear quote.</p>
         <ul class="contact-list" style="margin-top:32px">
-          <li><small>WhatsApp</small><a href={waLink()} target="_blank" rel="noopener">{contact.whatsappLabel}</a></li>
+          <li><small>WhatsApp</small>{contact.whatsapps.map((w, i) => <>{i > 0 && <br />}<a href={waLinkTo(w.number)} target="_blank" rel="noopener">{w.label}</a></>)}</li>
           <li><small>Email</small><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
           <li><small>Call</small>{contact.phones.map((ph, i) => <>{i > 0 && <br />}<a href={ph.href}>{ph.label}</a></>)}</li>
           <li><small>Instagram</small><a href={contact.instagram} target="_blank" rel="noopener">{contact.instagramHandle}</a></li>
@@ -51,7 +51,7 @@ import { contact, services, waLink, formEndpoint } from '../data/site';
       </div>
     </div>
   </section>
-  <script define:vars={{ phone: contact.whatsapp, email: contact.email, endpoint: formEndpoint }}>
+  <script define:vars={{ phone: contact.whatsapps[0].number, email: contact.email, endpoint: formEndpoint }}>
     const form = document.getElementById('enquiry');
     const err = document.getElementById('form-error');
     const btn = document.getElementById('send-btn');

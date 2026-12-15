@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { nav, contact, waLink, services } from '../data/site';
+import { nav, contact, waLink, waLinkTo, services } from '../data/site';
 import WaIcon from '../components/WaIcon.astro';
 import { caseStudies } from '../data/work';
 
@@ -94,9 +94,9 @@ const org = {
         <div>
           <h4>Say hello</h4>
           <ul>
-            <li><a href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+            {contact.whatsapps.map((w) => <li><a href={waLinkTo(w.number)} target="_blank" rel="noopener">WhatsApp {w.label}</a></li>)}
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            {contact.phones.map((ph) => <li><a href={ph.href}>{ph.label}</a></li>)}
+            {contact.phones.map((ph) => <li><a href={ph.href}>Call {ph.label}</a></li>)}
             <li><a href={contact.instagram} target="_blank" rel="noopener">Instagram</a></li>
             {contact.linkedin && <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
           </ul>
