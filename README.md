@@ -54,3 +54,7 @@ Photos in `public/mood/` are free stock from Unsplash (Unsplash License: free fo
 - swatches: https://unsplash.com/photos/1561070791-2526d30994b5
 - swirl: https://unsplash.com/photos/1604871000636-074fa5117945
 - wave: https://unsplash.com/photos/1618005182384-a83a8bd57fbe
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds the site and publishes it on every push to `main`. In the repository's Settings → Pages, set Source to "GitHub Actions". Free GitHub accounts can only use Pages on a public repository.
