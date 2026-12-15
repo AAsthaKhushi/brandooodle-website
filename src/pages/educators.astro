@@ -13,22 +13,28 @@ const offers = [
 ];
 const clients = [
   {
+    id: 'grit',
     name: 'GRIT Classes',
     logo: '/clients/grit-classes-logo.webp',
-    what: 'JEE coaching',
-    made: 'A promo film for JEE Main and Advanced: mentor introduction, student results and testimonials, in the GRIT brand look.',
-    video: '/clients/grit-classes.mp4',
-    poster: '/clients/grit-classes-poster.webp',
-    shape: 'wide',
+    kind: 'Coaching centre · JEE, NEET and Olympiads',
+    line: 'Promo films and student-result reels that put their mentors and toppers front and centre.',
+    made: ['Admission promo film', 'Student testimonial reels', 'Result posts in the GRIT look'],
+    videos: [
+      { src: '/clients/grit-classes.mp4', poster: '/clients/grit-classes-poster.webp', shape: 'wide', label: 'Admission promo film' },
+      { src: '/clients/grit-testimonial.mp4', poster: '/clients/grit-testimonial-poster.webp', shape: 'tall', label: 'Student testimonial reel' },
+    ],
   },
   {
+    id: 'easylearn',
     name: 'EasyLearn Innovations',
     logo: '/clients/easylearn-logo.webp',
-    what: 'NEET biology',
-    made: 'Easy Biology "See it in 30 seconds": short NEET-style learning animations for Instagram and YouTube Shorts.',
-    video: '/clients/easylearn.mp4',
-    poster: '/clients/easylearn-poster.webp',
-    shape: 'tall',
+    kind: 'Ed-tech · Easy Biology for NEET',
+    line: 'Short animated biology explainers for Instagram and YouTube Shorts, made to be saved and shared.',
+    made: ['NEET-style concept animations', 'Fun biology fact reels', 'Character and diagram design'],
+    videos: [
+      { src: '/clients/easylearn.mp4', poster: '/clients/easylearn-poster.webp', shape: 'tall', label: 'Double fertilisation in 30 seconds' },
+      { src: '/clients/easylearn-yawn.mp4', poster: '/clients/easylearn-yawn-poster.webp', shape: 'tall', label: 'Why is a yawn contagious?' },
+    ],
   },
 ];
 const care = [
@@ -55,20 +61,29 @@ const care = [
   <section class="section clients">
     <div class="wrap">
       <div class="split" style="align-items:end;margin-bottom:48px">
-        <div><Label text="Educators we work with" /><h2 class="reveal">Real classes. <em>Real videos.</em></h2></div>
-        <p class="muted reveal">Coaching centres that trust us with their brand and their lessons. Press play to see the work.</p>
+        <div><Label text="Educators we work with" /><h2 class="reveal">Two clients. <em>Two different worlds.</em></h2></div>
+        <p class="muted reveal">A JEE coaching centre and a NEET biology brand, each with its own look and voice. Press play to see the work.</p>
       </div>
-      <div class="client-grid">
-        {clients.map((c) => (
-          <article class={`client-card reveal client-card--${c.shape}`}>
-            <div class="client-video"><video src={c.video} poster={c.poster} controls playsinline preload="none" aria-label={`Video we made for ${c.name}`}></video></div>
-            <div class="client-meta">
+      <div class="clients-list">
+        {clients.map((c, i) => (
+          <article class={`client client--${c.id} reveal`} aria-labelledby={`client-${c.id}`}>
+            <header class="client-head">
+              <span class="client-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <img class="client-logo" src={c.logo} alt={`${c.name} logo`} loading="lazy" />
-              <div>
-                <span class="tag client-tag">Client · {c.what}</span>
-                <h3>{c.name}</h3>
-                <p class="muted">{c.made}</p>
+              <div class="client-id">
+                <span class="client-tag">Client · {c.kind}</span>
+                <h3 id={`client-${c.id}`}>{c.name}</h3>
+                <p>{c.line}</p>
               </div>
+              <ul class="client-made">{c.made.map((m) => <li>{m}</li>)}</ul>
+            </header>
+            <div class="client-videos">
+              {c.videos.map((v) => (
+                <figure class={`cv cv--${v.shape}`}>
+                  <video src={v.src} poster={v.poster} controls playsinline preload="none" aria-label={`${c.name}: ${v.label}`}></video>
+                  <figcaption>{v.label}</figcaption>
+                </figure>
+              ))}
             </div>
           </article>
         ))}
