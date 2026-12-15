@@ -3,9 +3,6 @@
 
 export const contact = {
   // WhatsApp buttons go to the first number; both are shown as contact numbers.
-  phones: [
-    { label: '+91 92048 67393', href: 'tel:+919204867393' },
-  ],
   // Every WhatsApp button and icon opens this number.
   whatsapp: { label: '+91 92048 67393', number: '919204867393' },
   // Enquiry lines, listed on the Contact page.
@@ -26,14 +23,11 @@ export const formEndpoint = 'https://formsubmit.co/ajax/business@brandooodle.co.
 export const waLink = (text = "Hi Brandooodle! I'd like to talk about my brand.") =>
   `https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(text)}`;
 
-// Main menu. `menu` adds a dropdown (filled in by the layout for Services and Work).
-export const nav: { href: string; label: string; menu?: 'services' | 'work' }[] = [
-  { href: '/', label: 'Home' },
+// Main menu. `menu` adds a dropdown, filled in by the layout.
+export const nav: { href: string; label: string; menu?: 'services' | 'audience' | 'work' }[] = [
   { href: '/services/', label: 'Services', menu: 'services' },
-  { href: '/small-business/', label: 'For businesses' },
-  { href: '/educators/', label: 'For educators' },
+  { href: '/small-business/', label: 'Who we help', menu: 'audience' },
   { href: '/work/', label: 'Work', menu: 'work' },
-  { href: '/originals/', label: 'Originals' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];

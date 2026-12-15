@@ -1,6 +1,6 @@
 # Builds the site and publishes it on GitHub Pages on every push to main.
-# Links are made relative so the site works at username.github.io/brandooodle-website/
-# and later on a custom domain.
+# Served at the custom domain brandooodle.co.in, so root links work as built.
+# (scripts/relativize.py can make links relative if the site ever moves to a sub-path.)
 name: Deploy to GitHub Pages
 on:
   push:
@@ -24,11 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: python3 scripts/relativize.py dist site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -59,11 +59,19 @@ const org = {
       </button>
       <nav class="nav" id="site-nav" aria-label="Main">
         {nav.map((n) => {
-          const current = (n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined;
-          if (!n.menu) return <a href={n.href} aria-current={current}>{n.label}</a>;
           const items = n.menu === 'services'
             ? services.map((s) => ({ href: `/services/#${s.id}`, label: s.name, note: s.short }))
-            : [...caseStudies.map((c) => ({ href: `/work/${c.slug}/`, label: c.name, note: c.kindLabel })), { href: '/work/', label: 'All work', note: 'Every project in one place' }];
+            : n.menu === 'audience'
+            ? [
+                { href: '/small-business/', label: 'Small businesses', note: 'Shops, cafés, clinics and local services' },
+                { href: '/educators/', label: 'Educators', note: 'Tutors and coaching centres, JEE and NEET' },
+                { href: '/about/#who', label: 'Startups', note: 'A brand from day one, then growth' },
+              ]
+            : n.menu === 'work'
+            ? [...caseStudies.map((c) => ({ href: `/work/${c.slug}/`, label: c.name, note: c.kindLabel })), { href: '/originals/', label: 'Brandooodle Originals', note: 'Concept brands we invented' }, { href: '/work/', label: 'All work', note: 'Every project in one place' }]
+            : [];
+          const current = (path.startsWith(n.href) || items.some((i) => i.href.split('#')[0] !== '/about/' && path.startsWith(i.href.split('#')[0]))) ? 'page' : undefined;
+          if (!n.menu) return <a href={n.href} aria-current={current}>{n.label}</a>;
           return (
             <div class="nav-drop">
               <a href={n.href} aria-current={current}>{n.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></a>
@@ -90,7 +98,6 @@ const org = {
             <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><WaIcon /></a>
             <a href={contact.instagram} target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
             <a href={`mailto:${contact.email}`} aria-label="Email" title={contact.email}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
-            {contact.phones.map((ph) => <a href={ph.href} aria-label={`Call ${ph.label}`} title={`Call ${ph.label}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 6.5 6.5l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>)}
             {contact.linkedin && <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4v6.4h-3.4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></a>}
           </div>
         </div>
