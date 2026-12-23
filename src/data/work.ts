@@ -1,14 +1,17 @@
 // Case studies. Tiffinwala Co. and Mitti & Mane are Brandooodle Originals:
-// invented brands, never presented as clients.
+// invented brands, never presented as clients. Workshops and events is a set of
+// self-initiated campaign ideas, also never presented as client work.
 
 export type Img = { src: string; alt: string; wide?: boolean; caption?: string };
 export type Swatch = { name: string; hex: string; ink?: string };
 export type Section = { label: string; title: string; text: string; images?: Img[]; swatches?: Swatch[] };
 
+export type Clip = { src: string; poster: string; title: string; text: string };
+
 export type CaseStudy = {
   slug: string;
   name: string;
-  kind: 'concept' | 'own' | 'client';
+  kind: 'concept' | 'own' | 'client' | 'campaign';
   kindLabel: string;
   category: string[]; // filter tags on the Work page
   oneLine: string;
@@ -20,6 +23,8 @@ export type CaseStudy = {
   hero: Img;
   theme: { bg: string; fg: string; accent: string };
   reel?: { src: string; poster: string; caption: string };
+  clips?: { title: string; note: string; items: Clip[] }; // several short videos side by side
+  cta?: { title: string; mark: string };
   intro: { brief: string; challenge: string; approach: string };
   disclaimer?: string;
   sections: Section[];
@@ -234,6 +239,61 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
     ],
+  },
+  {
+    slug: 'workshops-and-events',
+    name: 'Workshops and events',
+    kind: 'campaign',
+    kindLabel: 'Original concept',
+    category: ['Social media', 'Animations'],
+    oneLine: 'Posts and animations that make people want to turn up.',
+    industry: 'Workshops, camps and events',
+    scope: ['Campaign idea', 'Illustration', 'Social posts', 'Animations'],
+    year: '2026',
+    tagline: 'Who ate the rosogolla?',
+    thumb: { src: '/work/workshops/thumb.webp', alt: 'A schoolgirl with a magnifying glass, an empty clay pot and a guilty-looking cat' },
+    hero: { src: '/work/workshops/cover.webp', alt: 'Three workshop posts side by side: Who ate the rosogolla?, Which one are you? and Black ink can\'t keep a secret' },
+    theme: { bg: '#FFC533', fg: '#1C1C4E', accent: '#E8432E' },
+    clips: {
+      title: 'The ideas, in motion.',
+      note: 'Two short animations for Instagram and WhatsApp.',
+      items: [
+        { src: '/work/workshops/missing-rosogolla.mp4', poster: '/work/workshops/missing-rosogolla-poster.webp', title: 'The case of the missing rosogolla', text: 'A 29-second mystery with three clues and one suspicious cat.' },
+        { src: '/work/workshops/loop-whorl-arch.mp4', poster: '/work/workshops/loop-whorl-arch-poster.webp', title: 'Loop, whorl, arch', text: 'Three fingerprint types in 17 seconds.' },
+      ],
+    },
+    intro: {
+      brief: 'Announce a hands-on forensic science workshop for school students, on social media.',
+      challenge: 'Most workshop posts are a date, a venue and a list of topics. Students scroll past, and parents have no reason to stop.',
+      approach: 'Start with something to solve. Each post opens with a question or a small surprise, and the details come after.',
+    },
+    disclaimer: 'This is our own concept, not client work. The school and event details are made up.',
+    sections: [
+      {
+        label: 'Post one',
+        title: 'Who ate the rosogolla?',
+        text: 'Forensic science as a kitchen mystery: an empty pot, a young detective and a cat who knows something. You get the story before you read a word of detail.',
+        images: [{ src: '/work/workshops/who-ate-the-rosogolla.webp', alt: 'Post: Who ate the rosogolla? A schoolgirl looks through a magnifying glass beside an empty pot and a cat' }],
+      },
+      {
+        label: 'Post two',
+        title: 'Which one are you?',
+        text: 'Loop, whorl or arch. The post gets people to look at their own fingertip, so they have started learning before they sign up.',
+        images: [{ src: '/work/workshops/which-one-are-you.webp', alt: 'Post: Which one are you? Loop, whorl and arch fingerprints in pink, yellow and mint' }],
+      },
+      {
+        label: 'Post three',
+        title: "Black ink can't keep a secret.",
+        text: 'Black ink is a mix of colours, and water pulls them apart. One line of handwriting shows the whole experiment, for older students.',
+        images: [{ src: '/work/workshops/black-ink.webp', alt: "Post: Black ink can't keep a secret. The handwritten words It wasn't me bleed into bands of colour" }],
+      },
+      {
+        label: 'For anyone',
+        title: 'Not only for schools.',
+        text: 'The same thinking works for a summer camp, a pottery class, a museum day, a product launch or a team event. Tell us what is happening and who should come, and we find the fun in it.',
+      },
+    ],
+    cta: { title: 'Planning a workshop or an event?', mark: 'workshop' },
   },
 ];
 

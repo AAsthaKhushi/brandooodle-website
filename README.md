@@ -15,13 +15,13 @@ npm run build    # outputs the site to dist/
 | What | File |
 | --- | --- |
 | Contact details, services, process, promises, FAQ | `src/data/site.ts` |
-| Case studies (Tiffinwala Co., Mitti & Mane, Brandooodle) | `src/data/work.ts` |
+| Case studies (Tiffinwala Co., Mitti & Mane, Brandooodle, Workshops and events) | `src/data/work.ts` |
 | Colours, type and all styles | `src/styles/global.css` |
 | Header, footer, SEO tags | `src/layouts/Base.astro` |
 | Pages | `src/pages/` |
 | Logos, fonts, images, reel | `public/` |
 
-Rules: the site never shows prices. Originals (Tiffinwala Co., Mitti & Mane) are always labelled as concept brands, never as clients.
+Rules: the site never shows prices. Originals (Tiffinwala Co., Mitti & Mane) are always labelled as concept brands, never as clients. Workshops and events is labelled as our own concept, with a made-up school.
 
 ## Deploy on Cloudflare Pages
 
