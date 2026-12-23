@@ -5,7 +5,7 @@ const { c } = Astro.props as { c: CaseStudy };
 <a class="case-card reveal" href={`/work/${c.slug}/`} data-cats={c.category.join('|')}>
   <div class="case-thumb" style={`background:${c.theme.bg}`}>
     <img src={c.thumb.src} alt={c.thumb.alt} loading="lazy" />
-    {c.reel && <span class="play-badge">Reel</span>}
+    {(c.reel || c.clips) && <span class="play-badge">{c.clips ? 'Animations' : 'Reel'}</span>}
   </div>
   <div class="case-meta">
     <span class="tag">{c.kindLabel}</span>

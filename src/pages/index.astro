@@ -53,7 +53,7 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
         <p class="muted reveal">Complete brand kits: packaging, social media and reels. Tiffinwala Co. and Mitti &amp; Mane are Brandooodle Originals, concept brands we created to show our process.</p>
       </div>
       <div class="cases">
-        {caseStudies.map((c) => <CaseCard c={c} />)}
+        {caseStudies.filter((c) => c.kind !== 'campaign').map((c) => <CaseCard c={c} />)}
       </div>
       <div class="btn-row"><a class="btn btn--ghost" href="/work/">See all work</a></div>
     </div>

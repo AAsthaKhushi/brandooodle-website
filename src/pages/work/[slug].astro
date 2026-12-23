@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: CaseStudy };
 const i = caseStudies.indexOf(c);
 const next = caseStudies[(i + 1) % caseStudies.length];
-const ctaTitle = c.kind === 'own' ? 'Want a kit like ours for your brand?' : 'Want a brand like this for your business?';
+const ctaTitle = c.cta ? c.cta.title : c.kind === 'own' ? 'Want a kit like ours for your brand?' : 'Want a brand like this for your business?';
 ---
 <Base title={`${c.name} case study`} description={`${c.name}: ${c.oneLine} ${c.kindLabel}.`}>
   <section class="cs-hero">
@@ -51,8 +51,35 @@ const ctaTitle = c.kind === 'own' ? 'Want a kit like ours for your brand?' : 'Wa
     </section>
   )}
 
+  {c.clips && (
+    <section class="section section--ink">
+      <div class="wrap">
+        <Label text="Watch" />
+        <h2 class="reveal">{c.clips.title}</h2>
+        <p class="muted reveal" style="margin-top:16px">{c.clips.note}</p>
+        <div class="clips">
+          {c.clips.items.map((v) => (
+            <figure>
+              <video src={v.src} poster={v.poster} width="864" height="1080" controls playsinline preload="none" aria-label={v.title}></video>
+              <figcaption><strong>{v.title}</strong><span>{v.text}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <div class="wrap">
-    {c.sections.map((s) => (
+    {c.sections.map((s) => s.images?.length === 1 && !s.images[0].wide ? (
+      <section class="cs-section cs-post">
+        <figure class="reveal"><img src={s.images[0].src} alt={s.images[0].alt} width="1080" height="1350" loading="lazy" /></figure>
+        <div>
+          <Label text={s.label} />
+          <h2 class="reveal">{s.title}</h2>
+          <p class="lead muted reveal">{s.text}</p>
+        </div>
+      </section>
+    ) : (
       <section class="cs-section">
         <div class="split">
           <div>
@@ -76,5 +103,5 @@ const ctaTitle = c.kind === 'own' ? 'Want a kit like ours for your brand?' : 'Wa
     <a class="next-case" href={`/work/${next.slug}/`}><span><small class="muted">Next case study</small><br /><strong>{next.name}</strong></span><span class="btn btn--ghost">View</span></a>
   </div>
 
-  <Cta title={ctaTitle} mark={c.kind === 'own' ? 'kit' : 'brand'} />
+  <Cta title={ctaTitle} mark={c.cta ? c.cta.mark : c.kind === 'own' ? 'kit' : 'brand'} />
 </Base>
