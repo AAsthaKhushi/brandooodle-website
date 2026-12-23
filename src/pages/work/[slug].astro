@@ -60,7 +60,7 @@ const ctaTitle = c.cta ? c.cta.title : c.kind === 'own' ? 'Want a kit like ours 
         <div class="clips">
           {c.clips.items.map((v) => (
             <figure>
-              <video src={v.src} poster={v.poster} width="864" height="1080" controls muted playsinline preload="none" aria-label={v.title}></video>
+              <video src={v.src} poster={v.poster} width="864" height="1080" controls playsinline preload="none" aria-label={v.title}></video>
               <figcaption><strong>{v.title}</strong><span>{v.text}</span></figcaption>
             </figure>
           ))}
