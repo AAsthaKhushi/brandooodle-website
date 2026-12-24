@@ -46,7 +46,7 @@ const split = (w: string) => w.split('');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (hero && !still) {
-    const colors = ['#FF3D7F', '#FFE3EC', '#FF8FB5', '#A9CDB5'];
+    const colors = ['#FF3D7F', '#C2185B', '#FF8FB5', '#8DB09A'];
     const letters = Array.from(hero.querySelectorAll<HTMLElement>('.jelly .l'));
 
     // Letters jump and take a brand colour when the pointer passes over them;

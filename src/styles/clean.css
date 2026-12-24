@@ -1,0 +1,61 @@
+/* The clean layout, shared by every page. Loaded after global.css.
+   Pages alternate cream and white. Strong colour is kept for one picture card
+   per page, client blocks and the green closing section. */
+
+body { background: var(--cream); }
+.section { padding: clamp(72px, 9vw, 128px) 0; }
+.section--white { background: var(--white); }
+.section--white::before { display: none; }
+.section--white + .section--white { background: var(--white); }
+.section--white .rows li, .section--white .ticks li { border-color: var(--rule); }
+
+h1 { font-size: clamp(40px, 5.8vw, 76px); line-height: 1.05; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; }
+.label { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; }
+.hero { padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); }
+.hero h1 { max-width: 17ch; }
+.lead { line-height: 1.6; }
+
+/* Cards: open columns with a thin line on top instead of boxes */
+.grid .card, .cs-intro .card { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 28px 0 12px; }
+.grid .card:hover, .cs-intro .card:hover { box-shadow: none; }
+.grid, .cs-intro { gap: 24px clamp(28px, 4.5vw, 64px); }
+.rows span, .step span { font-size: 16px; line-height: 1.55; }
+
+/* Services list */
+.service { padding: clamp(48px, 5.5vw, 76px) 0; }
+.service .btn { background: transparent; color: var(--ink); }
+.service .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.section--white .service .ticks li { border-bottom: 0; padding-top: 9px; padding-bottom: 9px; }
+.service .ticks li::before { top: 15px; }
+.service .tag { background: var(--cream); }
+.service .tag:nth-child(even) { background: var(--blush); }
+
+/* Pictures */
+.page-photo { height: clamp(200px, 27vw, 340px); border-radius: 28px; }
+.case-thumb, .cs-images img, .showcase img, .cs-post img { box-shadow: none; }
+.showcase { gap: clamp(20px, 2.5vw, 32px); }
+
+/* Picture bands: a contained card instead of a full-width block */
+.band, .band--card { width: calc(100% - 2 * var(--pad)); max-width: calc(var(--wrap) - 2 * var(--pad)); margin: 0 auto clamp(72px, 9vw, 128px); border-radius: 28px; padding: 0; }
+.band .band-copy h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; }
+.band .band-inner { padding: 0 0 0 clamp(24px, 4vw, 48px); gap: 24px; min-height: 0; }
+.band--card .band-inner { padding: clamp(24px, 4vw, 48px); gap: clamp(28px, 5vw, 64px); }
+.band--card .band-media img { width: min(100%, 420px); border-radius: 20px; box-shadow: none; }
+@media (max-width: 900px) {
+  .band--sky .band-inner { padding: 20px 20px 0; }
+  .band--dark .band-inner { padding: 36px 24px 0; }
+  .band--card .band-inner { padding: 24px 24px 36px; }
+}
+
+/* Project pages */
+.cs-hero h1 { font-size: clamp(44px, 7vw, 92px); }
+.cs-facts small { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.cs-section { padding: clamp(64px, 8vw, 112px) 0; }
+.clips figcaption span { color: var(--grey); }
+.client-tag, .cc-txt small { text-transform: none; letter-spacing: 0; font-size: 14px; }
+
+/* Closing section */
+.finale { padding: clamp(80px, 9vw, 128px) 0; }
+.finale-title { font-size: clamp(42px, 6.6vw, 96px); line-height: 1; }
+.finale-kicker { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; }
