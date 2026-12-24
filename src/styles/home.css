@@ -1,0 +1,87 @@
+/* Home page: the clean layout. Same content and motion as before, on a light
+   page with one spacing rhythm and colour kept for two moments: the blue
+   laptop card and the green closing section. */
+
+body.home { background: var(--cream); }
+.home .section, .home .mood { padding: clamp(72px, 9vw, 128px) 0; }
+.home h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; }
+.home .label { letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; }
+.home .what, .home .story, .home .mood { background: var(--white); }
+
+/* Hero: words on the left, pictures on the right, nothing overlapping */
+.home .hero2 { background: var(--cream); color: var(--ink); min-height: min(calc(100svh - 68px - 66px), 820px); padding: clamp(40px, 7vh, 88px) 0; }
+.home .hero2-label { color: var(--grey) !important; margin-bottom: 24px; }
+.home .jelly { font-size: clamp(54px, 7.2vw, 104px); line-height: .98; }
+.home .hero2-lead { color: #3a3a3a; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 36ch; margin-top: 28px; }
+.home .doodled2 { color: var(--deep-pink); }
+.home .doodled2 .underline path { stroke: var(--pink); }
+.home .hero2 .btn--line { color: var(--ink); border-color: var(--ink); }
+.home .hero2 .btn--line:hover, .home .hero2 .btn--pink:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.home .hero2-hint { color: var(--grey); margin-top: 28px; }
+.home .hp { box-shadow: 0 24px 48px -28px rgba(26, 26, 26, .45); }
+@media (min-width: 1001px) {
+  .home .hero2-photos { right: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); top: 50%; bottom: auto; width: min(27vw, 350px); translate: 0 -50%; }
+  .home .h2-ring.r1 { width: 92px; right: 5%; top: 11%; }
+  .home .h2-ring.r2 { width: 48px; right: 41%; top: auto; bottom: 12%; }
+  .home .h2-ring.r3 { width: 24px; left: auto; right: 38%; top: 14%; }
+  .home .h2-squiggle { width: 150px; right: 6%; bottom: 9%; }
+}
+@media (max-width: 1000px) {
+  .home .h2-ring.r1 { width: 80px; right: -20px; top: 7%; }
+  .home .h2-ring.r2 { right: 8%; bottom: 40%; width: 44px; }
+  .home .h2-ring.r3 { left: auto; right: 16%; top: 16%; width: 20px; }
+  .home .hero2-photos { margin-top: 20px; }
+}
+
+/* Service names: a quiet line under the hero */
+.home .marquee { background: var(--cream); color: var(--ink); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.home .marquee-track span { font-size: clamp(20px, 1.9vw, 25px); }
+.home .marquee-track span::after { width: 11px; height: 11px; border-width: 2px; }
+
+/* What we do: six services in one tidy grid */
+.what-head { display: grid; grid-template-columns: 1fr auto; gap: clamp(32px, 6vw, 96px); align-items: center; margin-bottom: clamp(40px, 5vw, 72px); }
+.what-head h2 { max-width: 16ch; }
+.home .wwd-photo { margin: 0; width: clamp(240px, 32vw, 400px); aspect-ratio: 3 / 2; box-shadow: none; }
+.home .what .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3.5vw, 48px); border-top: 0; }
+.home .what .rows li { border-bottom: 0; border-top: 1px solid var(--rule); }
+.home .what .rows a { padding: 28px 0 36px; align-items: start; height: 100%; }
+.home .what .rows .dot { margin-top: 8px; }
+.home .rows strong { font-size: 20px; margin-bottom: 6px; }
+.home .rows span { font-size: 16px; line-height: 1.55; }
+@media (max-width: 860px) { .what-head { grid-template-columns: 1fr; } .home .what .rows { grid-template-columns: 1fr; } .home .what .rows a { padding: 20px 0; } }
+
+/* Our work */
+.home .case-thumb { box-shadow: none; }
+
+/* How we work: same typing sentence, smaller and with less scrolling */
+.home .story { height: 300vh; }
+.home .story-track { font-size: clamp(60px, 9vw, 136px); }
+.home .pnote { font-size: 17px; width: 320px; }
+.home .ptag { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.home .sd { stroke-width: 3; }
+.home .story.static { height: auto; }
+
+/* Laptop picture: a contained card instead of a full-width block */
+.home .band--sky { max-width: calc(var(--wrap) - 2 * var(--pad)); margin: clamp(72px, 9vw, 128px) auto 0; border-radius: 28px; }
+.home .band--sky .band-inner { padding: 0 0 0 clamp(24px, 4vw, 48px); gap: 24px; }
+.home .band--sky .band-copy h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; }
+@media (max-width: 1160px) { .home .band--sky { margin-left: var(--pad); margin-right: var(--pad); } }
+@media (max-width: 900px) { .home .band--sky .band-inner { padding: 20px 20px 0; } }
+
+/* Promises: two by two */
+.home .promises .split { grid-template-columns: 1fr; gap: clamp(36px, 4vw, 56px); }
+.home .promises .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 88px); border-top: 0; }
+.home .promises .rows li { border-bottom: 0; border-top: 1px solid var(--rule); }
+.home .promises .rows .row { padding: 26px 0 32px; }
+@media (max-width: 760px) { .home .promises .rows { grid-template-columns: 1fr; } .home .promises .rows .row { padding: 20px 0; } }
+
+/* Studio photos: smaller, same sliding rows */
+.home .mf { height: clamp(140px, 16vw, 210px); }
+.home .mf0 { width: clamp(190px, 22vw, 300px); }
+.home .mf1 { width: clamp(125px, 14vw, 185px); }
+.home .mf2 { width: clamp(160px, 18vw, 245px); }
+
+/* Closing section */
+.home .finale { padding: clamp(80px, 9vw, 128px) 0; }
+.home .finale-title { font-size: clamp(42px, 6.6vw, 96px); line-height: 1; }
+.home .finale-kicker { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; }

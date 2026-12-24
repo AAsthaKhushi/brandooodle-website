@@ -7,6 +7,7 @@ import HeroJelly from '../components/HeroJelly.astro';
 import ScrollStory from '../components/ScrollStory.astro';
 import MoodStrip from '../components/MoodStrip.astro';
 import ImageBand from '../components/ImageBand.astro';
+import '../styles/home.css';
 import { caseStudies } from '../data/work';
 import { services, promises, faqs } from '../data/site';
 const peek: Record<string, string> = { 'brand-setup': 'swatches', 'brand-management': 'colour-corridor', 'social-media': 'designer', marketing: 'abstract-paint', animations: 'swirl', 'ai-content': 'pastel-sphere' };
@@ -14,23 +15,21 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
 ---
 <Base title="Home" description="Brandooodle is a small creative studio for small startups, small businesses and educators. Brand setup, brand management, social media, ads, animations and AI content, from one team.">
   <HeroJelly />
-  <ScrollStory />
-
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       {[...marquee, ...marquee, ...marquee, ...marquee].map((m) => <span>{m}</span>)}
     </div>
   </div>
 
-  <MoodStrip />
-
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <Label text="What we do" />
-        <h2 class="reveal">Everything your brand needs, <em>under one roof.</em></h2>
-        <p class="lead muted reveal" style="margin-top:20px">Start with one service, or let us run all six.</p>
-        <div class="btn-row"><a class="btn btn--ghost" href="/services/">All services</a></div>
+  <section class="section what">
+    <div class="wrap">
+      <div class="what-head">
+        <div>
+          <Label text="What we do" />
+          <h2 class="reveal">Everything your brand needs, <em>under one roof.</em></h2>
+          <p class="lead muted reveal" style="margin-top:20px">Start with one service, or let us run all six.</p>
+          <div class="btn-row"><a class="btn btn--ghost" href="/services/">All services</a></div>
+        </div>
         <figure class="wwd-photo reveal" aria-hidden="true"><img src="/mood/palette-s.webp" alt="" loading="lazy" decoding="async" /></figure>
       </div>
       <ul class="rows reveal" data-peek>
@@ -41,9 +40,7 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     </div>
   </section>
 
-  <ImageBand variant="sky" side="right" src="/showcase/laptop.webp" alt="A laptop held up against a blue sky, showing a Brandooodle website: We bring your brand to life." label="Brands, doodled to life" title="Your brand, <em>everywhere</em> it shows up." text="Your logo, website, posts and ads, working as one brand. We build it, then keep it consistent." cta="Explore our services" href="/services/" />
-
-  <section class="section section--ink">
+  <section class="section work">
     <div class="wrap">
       <div class="split" style="align-items:end;margin-bottom:48px">
         <div>
@@ -59,8 +56,11 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     </div>
   </section>
 
+  <ScrollStory />
 
-  <section class="section section--white">
+  <ImageBand variant="sky" side="right" src="/showcase/laptop.webp" alt="A laptop held up against a blue sky, showing a Brandooodle website: We bring your brand to life." label="Brands, doodled to life" title="Your brand, <em>everywhere</em> it shows up." text="Your logo, website, posts and ads, working as one brand. We build it, then keep it consistent." cta="Explore our services" href="/services/" />
+
+  <section class="section promises">
     <div class="wrap split">
       <div>
         <Label text="Our promises" />
@@ -73,7 +73,9 @@ const marquee = ['Brand setup', 'Brand management', 'Social media', 'Ads', 'Anim
     </div>
   </section>
 
-  <section class="section">
+  <MoodStrip />
+
+  <section class="section faqs">
     <div class="wrap split">
       <div>
         <Label text="FAQ" />
